@@ -71,7 +71,7 @@ if (Test-Path -LiteralPath $targetRoot) {
 
 New-Item -ItemType Directory -Path $targetRoot -Force | Out-Null
 
-$copyItems = @("config", "docs", "examples", "assets", "vscode", "powershell", "README.md", "CHANGELOG.md", "CONTRIBUTING.md", "LICENSE")
+$copyItems = @("config", "docs", "examples", "assets", "vscode", "powershell", "AiDevToolkit.psm1", "README.md", "CHANGELOG.md", "CONTRIBUTING.md", "LICENSE")
 foreach ($item in $copyItems) {
     Copy-Item -LiteralPath (Join-Path $repoRoot $item) -Destination (Join-Path $targetRoot $item) -Recurse -Force
 }
@@ -82,8 +82,8 @@ foreach ($item in $copyItems) {
 [Environment]::SetEnvironmentVariable("CLAUDE_CODE_USE_BEDROCK", "1", "User")
 [Environment]::SetEnvironmentVariable("ANTHROPIC_MODEL", "global.anthropic.claude-sonnet-5", "User")
 
-$modulePath = Join-Path $targetRoot "powershell\AiDevToolkit.psm1"
-Add-ProfileImport -Line "Import-Module '$modulePath' -Force"
+$modulePath = Join-Path $targetRoot "AiDevToolkit.psm1"
+Add-ProfileImport -Line "Import-Module AiDevToolkit -Force"
 New-VSCodeSettingsFromTemplate -ToolkitRoot $repoRoot
 
 Import-Module $modulePath -Force

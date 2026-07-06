@@ -11,8 +11,9 @@ if (Test-Path -LiteralPath $targetRoot) {
 [Environment]::SetEnvironmentVariable("AI_DEV_TOOLKIT_HOME", $null, "User")
 
 if (Test-Path -LiteralPath $PROFILE) {
-    $modulePath = [regex]::Escape((Join-Path $targetRoot "powershell\AiDevToolkit.psm1"))
-    $updated = Get-Content -LiteralPath $PROFILE | Where-Object { $_ -notmatch $modulePath }
+    $importLine = [regex]::Escape("Import-Module AiDevToolkit -Force")
+    $modulePath = [regex]::Escape((Join-Path $targetRoot "AiDevToolkit.psm1"))
+    $updated = Get-Content -LiteralPath $PROFILE | Where-Object { $_ -notmatch $modulePath -and $_ -notmatch $importLine }
     Set-Content -LiteralPath $PROFILE -Value $updated -Encoding utf8
 }
 
