@@ -3,7 +3,18 @@
 このプロジェクトのポイントは、Claude Code や VS Code を直接 Bedrock に接続しているのではなく、間に「設定のレイヤー」を置いていることです。  
 そのおかげで、起動コマンドは同じまま、profile や model の切り替えを設定ファイル側で管理できます。
 
+## このページでわかること
+
+- どのコンポーネントがどうつながっているか
+- なぜ設定ファイル駆動にしているか
+
 ![architecture overview](../assets/diagrams/architecture-overview.svg)
+
+この図の見方:
+
+- `Start-Claude` / `Start-VSCode` が入口です
+- 途中で `config/` 配下の JSON を読み、環境変数へ変換します
+- その設定を使って AWS profile と Bedrock モデルへつなぎます
 
 ## どう流れるか
 
@@ -40,3 +51,8 @@ flowchart TD
 - profile 名変更の影響を設定ファイル中心に閉じ込めやすい
 - Bedrock 以外の provider を追加するときも公開コマンドを保ちやすい
 - チームメンバーが起動手順を共通化しやすい
+
+## 次に読むページ
+
+- 実際の設定を見る: [configuration.md](configuration.md)
+- 実際のコマンドを見る: [commands.md](commands.md)

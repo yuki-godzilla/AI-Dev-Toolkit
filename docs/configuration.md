@@ -3,9 +3,19 @@
 このプロジェクトでは、PowerShell スクリプト本体に環境固有値をできるだけ持たせず、`config/` 配下の JSON を読み込んで動くようにしています。  
 そのため、挙動を変えたいときは「コードを触る前に設定ファイルを見る」のが基本です。
 
+## このページでわかること
+
+- どの設定ファイルが何を担当しているか
+- どの変更をどの JSON で行うべきか
+
 ## 設定ファイルの全体像
 
 ![configuration map](../assets/diagrams/configuration-map.svg)
+
+この図の見方:
+
+- 左から右へ、既定値、profile、model、provider 設定が並びます
+- 最終的に PowerShell モジュールがそれらを読み、環境変数へ反映します
 
 ## defaults.json
 
@@ -69,3 +79,8 @@
 - AWS profile 名が変わった: `profiles/aws.json`
 - 利用モデルを増やしたい: `models/<provider>.json`
 - provider 固有の環境変数を増やしたい: `providers/<provider>.json`
+
+## 次に読むページ
+
+- 実際のコマンドを見る: [commands.md](commands.md)
+- 仕組みを知る: [architecture.md](architecture.md)

@@ -1,16 +1,15 @@
 # Getting Started
 
-初回セットアップでは、「必要なツールを入れる」「このリポジトリを配置する」「PowerShell モジュールを有効化する」の 3 つを順番に進めます。  
-焦って全部を理解しなくても大丈夫で、まずは `Start-Claude` か `Start-VSCode` が動くところまで持っていけば十分です。
+このページは、初回セットアップを失敗しにくい順番で進めるためのガイドです。  
+最短で動かすだけなら `quickstart.md` で十分ですが、途中で迷いたくない場合はこちらを先に読むのがおすすめです。
 
 ![setup journey](../assets/diagrams/setup-journey.svg)
 
-## このページを読み終えるとできること
+## このページでわかること
 
-- `AiDevToolkit` を PowerShell から呼び出せる
-- `Login-AWS` で認証状態を確認できる
-- `Start-Claude` で Bedrock 用の Claude Code を起動できる
-- `Start-VSCode` で開発を始められる
+- 初回セットアップの流れ
+- 各ステップで何を確認すればよいか
+- つまずいたときに次にどこを見るべきか
 
 ## 前提ツール
 
@@ -20,16 +19,31 @@
 - VS Code
 - Claude Code CLI
 
+## セットアップ全体の流れ
+
+1. AWS CLI 側で profile を確認する
+2. リポジトリを配置する
+3. `Install.ps1` を実行する
+4. 新しい PowerShell セッションでモジュールを読み込む
+5. `Get-Environment` で現在値を確認する
+6. `Login-AWS` で AWS 認証を確認する
+7. `Start-Claude` または `Start-VSCode` を実行する
+
 ## ステップ 1: AWS profile を確認する
 
 このリポジトリの既定値は `prod2-BA` です。  
 環境切り替え用として `man17` も利用できます。
 
-まず AWS CLI 側で profile が使えることを確認してください。
+実行するコマンド:
 
 ```powershell
 aws configure list-profiles
 ```
+
+確認したいこと:
+
+- `prod2-BA` が存在する
+- 必要なら `man17` も存在する
 
 ## ステップ 2: リポジトリを配置する
 
@@ -38,54 +52,86 @@ PowerShell から実行するので、パスが長すぎず扱いやすい場所
 
 ## ステップ 3: インストールを実行する
 
+実行するコマンド:
+
 ```powershell
 pwsh -File .\powershell\Install.ps1
 ```
 
-この処理では次の準備が入ります。
+この処理で行うこと:
 
 - モジュール `AiDevToolkit` の配置
 - PowerShell Profile への `Import-Module` 追加
 - ユーザー環境変数の既定値設定
 - `.vscode/settings.json` の生成
 
+確認したいこと:
+
+- `AiDevToolkit installed to ...` が表示される
+
 ## ステップ 4: モジュールを読み込む
 
 新しい PowerShell セッションを開いて、必要なら明示的に読み込みます。
+
+実行するコマンド:
 
 ```powershell
 Import-Module AiDevToolkit
 ```
 
+確認したいこと:
+
+- エラーにならない
+- unapproved verbs の warning だけなら問題ない
+
 ## ステップ 5: 現在の設定を確認する
+
+実行するコマンド:
 
 ```powershell
 Get-Environment
 ```
 
-ここで、Provider、AWS Profile、Region、Model が期待どおりかを見ます。
+確認したいこと:
+
+- Provider が `bedrock`
+- AWS profile が `prod2-BA`
+- Region が `ap-northeast-1`
+- Model alias が `sonnet5`
 
 ## ステップ 6: AWS 認証を確認する
+
+実行コマンド:
 
 ```powershell
 Login-AWS prod2-BA
 ```
 
-MFA や AssumeRole を含む AWS 側の状態確認として最初に実行しておくと安心です。
+確認したいこと:
+
+- MFA 入力後に `Account` と `Arn` が返る
+
+補足:
+
+- MFA や AssumeRole を含む AWS 側の状態確認として、最初に実行しておくと安心です
 
 ## ステップ 7: 開発を始める
 
-Claude Code から始める場合:
+`Claude Code` から始める場合:
 
 ```powershell
 Start-Claude
 ```
 
-VS Code から始める場合:
+`VS Code` から始める場合:
 
 ```powershell
 Start-VSCode
 ```
+
+確認したいこと:
+
+- 起動後のセッションが `prod2-BA` / `sonnet5` 前提で始まる
 
 ## 困ったとき
 
@@ -93,3 +139,10 @@ Start-VSCode
 - Bedrock へつながらない: `Test-Bedrock` を実行
 - 設定の意味を知りたい: [configuration.md](configuration.md)
 - 日常運用を見たい: [runbook.md](runbook.md)
+- エラーを切り分けたい: [troubleshooting.md](troubleshooting.md)
+
+## 次に読むページ
+
+- 最短手順だけ見たい: [quickstart.md](quickstart.md)
+- コマンドを使い分けたい: [commands.md](commands.md)
+- 仕組みを知りたい: [architecture.md](architecture.md)

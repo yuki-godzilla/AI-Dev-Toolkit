@@ -3,7 +3,17 @@
 このページでは、「どの AWS 環境に向けて作業しているのか」を把握しやすくするために、用意されている profile を整理しています。  
 日々の運用では、環境名そのものよりも「この作業はどの profile で始めるべきか」がわかることが大切です。
 
+## このページでわかること
+
+- `prod2-BA` と `man17` の使い分け
+- 迷ったときにどちらから始めるべきか
+
 ![environment choice](../assets/diagrams/environment-choice.svg)
+
+この図の見方:
+
+- 左が既定の標準ルートです
+- 右は切り替え確認や比較用のルートです
 
 ## prod2-BA
 
@@ -48,3 +58,8 @@ Start-Claude -Profile man17
 - 普段の標準作業なら `prod2-BA`
 - 別環境で確認したいなら `man17`
 - 今どちらが有効か忘れたら `Get-Environment`
+
+## 次に読むページ
+
+- セットアップ全体を見る: [getting-started.md](getting-started.md)
+- コマンド一覧を見る: [commands.md](commands.md)

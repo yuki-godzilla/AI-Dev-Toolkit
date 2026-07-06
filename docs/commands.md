@@ -1,61 +1,121 @@
 # Commands
 
-このページでは、各コマンドが「何のためにあるか」を先に説明します。  
-構文だけ覚えるより、「どの場面で使うか」がわかるほうが日常運用しやすいためです。
+このページは、日常運用で使う PowerShell コマンドのリファレンスです。  
+単に構文を並べるのではなく、「いつ使うか」「どう打つか」「次に何を見るか」がわかる形で整理しています。
 
 ![command guide](../assets/diagrams/command-guide.svg)
 
-## Get-Profiles
+## このページでわかること
 
-使いどころ:
+- 各コマンドの用途
+- よく使う構文
+- 失敗時に次に見るべきページ
 
-- 使える AWS profile alias を確認したいとき
-- `Start-Claude -Profile ...` に何を渡せるか見たいとき
+## 一覧
+
+- `Get-Profiles`: 利用可能な AWS profile alias を確認する
+- `Get-Models`: 利用可能な model alias を確認する
+- `Get-Environment`: 現在の有効設定を確認する
+- `Login-AWS`: AWS 認証状態を確認する
+- `Start-Claude`: Claude Code を起動する
+- `Start-VSCode`: VS Code を起動する
+- `Use-AwsProfile`: セッション内の AWS profile を切り替える
+- `Use-Model`: セッション内の model を切り替える
+- `Set-Environment`: profile と model をまとめて反映する
+- `Set-Default`: 既定値を変更する
+- `Test-Bedrock`: Bedrock 接続を確認する
+
+## `Get-Profiles`
+
+概要:
+
+- 使える AWS profile alias を確認したいときに使います
+
+構文:
 
 ```powershell
 Get-Profiles
 ```
 
-## Get-Models
+よく使う場面:
 
-使いどころ:
+- `Start-Claude -Profile ...` に何を渡せるか見たいとき
 
-- Bedrock でどの model alias を使えるか知りたいとき
-- `sonnet46` や `haiku45` へ切り替える前に一覧を見たいとき
+## `Get-Models`
+
+概要:
+
+- Bedrock でどの model alias を使えるか確認したいときに使います
+
+構文:
 
 ```powershell
 Get-Models
 ```
 
-## Get-Environment
+よく使う場面:
 
-使いどころ:
+- `sonnet46` や `haiku45` へ切り替える前
 
-- 今どの profile と model で動く状態か確認したいとき
-- VS Code や Claude Code が想定どおりの環境変数を受け取っているか見たいとき
+## `Get-Environment`
+
+概要:
+
+- 今どの profile と model で動く状態か確認したいときに使います
+
+構文:
 
 ```powershell
 Get-Environment
 ```
 
-## Login-AWS
+確認したい項目:
 
-使いどころ:
+- `Provider`
+- `AWSProfile`
+- `Region`
+- `ModelAlias`
 
-- 作業を始める前に AWS 認証が通るか確認したいとき
-- MFA や AssumeRole 周りの問題を早めに切り分けたいとき
+## `Login-AWS`
+
+概要:
+
+- AWS 認証が通るか確認したいときに使います
+
+構文:
+
+```powershell
+Login-AWS <ProfileAlias>
+```
+
+例:
 
 ```powershell
 Login-AWS prod2-BA
 Login-AWS man17
 ```
 
-## Start-Claude
+補足:
 
-使いどころ:
+- MFA や AssumeRole 周りの問題切り分けに向いています
+- 失敗したら [troubleshooting.md](troubleshooting.md) を参照してください
 
-- Claude Code を既定設定で起動したいとき
-- profile や model を一時的に切り替えて作業したいとき
+## `Start-Claude`
+
+概要:
+
+- Claude Code を既定設定または指定設定で起動したいときに使います
+
+構文:
+
+```powershell
+Start-Claude
+Start-Claude -Profile <ProfileAlias>
+Start-Claude -Model <ModelAlias>
+Start-Claude -Profile <ProfileAlias> -Model <ModelAlias>
+```
+
+例:
 
 ```powershell
 Start-Claude
@@ -64,71 +124,128 @@ Start-Claude -Profile man17 -Model sonnet46
 Start-Claude -Model haiku45
 ```
 
-## Start-VSCode
+## `Start-VSCode`
 
-使いどころ:
+概要:
 
-- VS Code を AI 開発向けの環境変数付きで開きたいとき
-- Claude Code と同じ profile / model 前提でエディタ側もそろえたいとき
+- VS Code を AI 開発向けの環境変数付きで開きたいときに使います
+
+構文:
+
+```powershell
+Start-VSCode
+Start-VSCode -Profile <ProfileAlias>
+```
+
+例:
 
 ```powershell
 Start-VSCode
 Start-VSCode -Profile man17
 ```
 
-## Use-AwsProfile
+## `Use-AwsProfile`
 
-使いどころ:
+概要:
 
-- その PowerShell セッションだけ AWS profile を切り替えたいとき
-- 起動前に手元の状態を明示的に変えたいとき
+- その PowerShell セッションだけ AWS profile を切り替えたいときに使います
+
+構文:
+
+```powershell
+Use-AwsProfile <ProfileAlias>
+```
+
+例:
 
 ```powershell
 Use-AwsProfile man17
 ```
 
-## Use-Model
+## `Use-Model`
 
-使いどころ:
+概要:
 
-- その PowerShell セッションだけ model を切り替えたいとき
-- 軽い確認は `haiku45`、通常作業は `sonnet5` のように使い分けたいとき
+- その PowerShell セッションだけ model を切り替えたいときに使います
+
+構文:
+
+```powershell
+Use-Model <ModelAlias>
+```
+
+例:
 
 ```powershell
 Use-Model sonnet46
 Use-Model haiku45
 ```
 
-## Set-Environment
+## `Set-Environment`
 
-使いどころ:
+概要:
 
-- profile と model をまとめて一度に反映したいとき
-- `Start-Claude` の前に明示的に環境を整えたいとき
+- profile と model をまとめて一度に反映したいときに使います
+
+構文:
+
+```powershell
+Set-Environment
+Set-Environment -Profile <ProfileAlias> -Model <ModelAlias>
+```
+
+例:
 
 ```powershell
 Set-Environment
 Set-Environment -Profile man17 -Model sonnet46
 ```
 
-## Set-Default
+## `Set-Default`
 
-使いどころ:
+概要:
 
-- 既定の profile や model を今後の標準値として変えたいとき
+- 既定の profile や model を今後の標準値として変えたいときに使います
+
+構文:
+
+```powershell
+Set-Default -Profile <ProfileAlias> -Model <ModelAlias>
+```
+
+例:
 
 ```powershell
 Set-Default -Profile man17 -Model haiku45
 ```
 
-## Test-Bedrock
+## `Test-Bedrock`
 
-使いどころ:
+概要:
 
-- Bedrock 接続確認をしたいとき
-- AWS 認証は通るのにモデル利用で不安があるとき
+- Bedrock 接続確認をしたいときに使います
+
+構文:
+
+```powershell
+Test-Bedrock
+Test-Bedrock -Profile <ProfileAlias> -Model <ModelAlias>
+```
+
+例:
 
 ```powershell
 Test-Bedrock
 Test-Bedrock -Profile man17 -Model sonnet46
 ```
+
+補足:
+
+- AWS 認証は通るのにモデル利用が不安なときに有効です
+- 失敗したら [troubleshooting.md](troubleshooting.md) を参照してください
+
+## 次に読むページ
+
+- 設定ファイルを知りたい: [configuration.md](configuration.md)
+- 利用環境を見たい: [environments.md](environments.md)
+- 日常運用を見る: [runbook.md](runbook.md)
