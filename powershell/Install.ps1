@@ -71,7 +71,7 @@ if (Test-Path -LiteralPath $targetRoot) {
 
 New-Item -ItemType Directory -Path $targetRoot -Force | Out-Null
 
-$copyItems = @("config", "docs", "examples", "assets", "vscode", "powershell", "AiDevToolkit.psm1", "README.md", "CHANGELOG.md", "CONTRIBUTING.md", "LICENSE")
+$copyItems = @("bin", "config", "docs", "examples", "assets", "vscode", "powershell", "AiDevToolkit.psm1", "README.md", "CHANGELOG.md", "CONTRIBUTING.md", "LICENSE")
 foreach ($item in $copyItems) {
     Copy-Item -LiteralPath (Join-Path $repoRoot $item) -Destination (Join-Path $targetRoot $item) -Recurse -Force
 }
