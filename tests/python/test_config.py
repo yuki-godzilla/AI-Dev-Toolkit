@@ -1,0 +1,36 @@
+import json
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def load_json(relative_path: str):
+    return json.loads((ROOT / relative_path).read_text(encoding="utf-8"))
+
+
+def test_defaults_exist():
+    defaults = load_json("config/defaults.json")
+    assert defaults["provider"] == "bedrock"
+    assert defaults["profile"] == "prod2-BA"
+    assert defaults["model"] == "sonnet5"
+
+
+def test_profile_aliases_exist():
+    profiles = load_json("config/profiles/aws.json")
+    for alias in ("prod2-BA", "man17"):
+        assert alias in profiles
+        assert profiles[alias]["region"] == "ap-northeast-1"
+
+
+def test_default_model_alias_resolves():
+    defaults = load_json("config/defaults.json")
+    models = load_json(f"config/models/{defaults['provider']}.json")
+    assert defaults["model"] in models
+
+
+if __name__ == "__main__":
+    test_defaults_exist()
+    test_profile_aliases_exist()
+    test_default_model_alias_resolves()
+    print("Python config tests passed.")

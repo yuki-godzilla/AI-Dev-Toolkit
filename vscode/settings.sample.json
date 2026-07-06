@@ -1,0 +1,10 @@
+{
+  "preferredLocation": "workspace",
+  "disableLoginPrompt": true,
+  "environmentVariables": {
+    "AWS_PROFILE": "prod2-BA",
+    "AWS_REGION": "ap-northeast-1",
+    "CLAUDE_CODE_USE_BEDROCK": "1",
+    "ANTHROPIC_MODEL": "global.anthropic.claude-sonnet-5"
+  }
+}

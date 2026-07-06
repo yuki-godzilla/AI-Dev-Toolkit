@@ -1,0 +1,5 @@
+{
+  "provider": "bedrock",
+  "profile": "prod2-BA",
+  "model": "sonnet5"
+}

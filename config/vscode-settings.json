@@ -1,0 +1,10 @@
+{
+  "preferredLocation": "workspace",
+  "disableLoginPrompt": true,
+  "environmentVariables": {
+    "AWS_PROFILE": "{profile}",
+    "AWS_REGION": "{region}",
+    "CLAUDE_CODE_USE_BEDROCK": "1",
+    "ANTHROPIC_MODEL": "{model}"
+  }
+}

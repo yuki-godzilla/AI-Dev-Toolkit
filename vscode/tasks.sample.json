@@ -1,0 +1,10 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Test Bedrock",
+      "type": "shell",
+      "command": "pwsh -Command \"Import-Module AiDevToolkit; Test-Bedrock\""
+    }
+  ]
+}

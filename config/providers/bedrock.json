@@ -1,0 +1,7 @@
+{
+  "name": "bedrock",
+  "displayName": "Amazon Bedrock",
+  "env": {
+    "CLAUDE_CODE_USE_BEDROCK": "1"
+  }
+}
