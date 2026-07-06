@@ -36,6 +36,7 @@ Windows で Claude Code、Amazon Bedrock、AWS CLI、VS Code をつなぎ、AI �
 - 初回導入を手順どおり確実に進めたい: [docs/getting-started.md](docs/getting-started.md)
 - `.bat` だけで始めたい: [docs/batch-files.md](docs/batch-files.md)
 - 設定値を変えたい: [docs/configuration.md](docs/configuration.md)
+- VS Code 設定の流れを知りたい: [docs/vscode.md](docs/vscode.md)
 - 使えるコマンドを見たい: [docs/commands.md](docs/commands.md)
 - 問題が起きたときに切り分けたい: [docs/troubleshooting.md](docs/troubleshooting.md)
 
@@ -56,10 +57,11 @@ Windows で Claude Code、Amazon Bedrock、AWS CLI、VS Code をつなぎ、AI �
 
 1. PowerShell モジュール `AiDevToolkit` を使えるようにする
 2. 既定の環境変数をユーザー環境へ登録する
-3. VS Code 用のサンプル設定を生成する
+3. VS Code User Settings へ Claude Code 用設定をマージする
 4. 新しい PowerShell セッションからコマンドをそのまま使えるようにする
 
-そのあと `Login-AWS` で認証状態を確認し、`Start-Claude` または `Start-VSCode` を実行すれば、AI 開発を始めるところまで進めます。
+`prod2-BA` と `man17` は踏み台前提の特殊環境なので、下流ツールへ元の AWS profile をそのまま渡しません。  
+先に `Login-AWS` で toolkit 管理の一時セッションへ変換し、その後 `Start-Claude` または `Start-VSCode` を実行します。
 
 ## 既定値
 
@@ -91,6 +93,7 @@ Test-Bedrock
 - [docs/batch-files.md](docs/batch-files.md): `.bat` 利用者向けの入口
 - [docs/commands.md](docs/commands.md): 日常運用コマンドのリファレンス
 - [docs/configuration.md](docs/configuration.md): どの設定をどの JSON で変えるか
+- [docs/vscode.md](docs/vscode.md): VS Code User Settings への反映方法
 - [docs/environments.md](docs/environments.md): 利用可能な profile の使い分け
 - [docs/troubleshooting.md](docs/troubleshooting.md): 問題発生時の切り分け
 - [docs/architecture.md](docs/architecture.md): 内部構造の理解

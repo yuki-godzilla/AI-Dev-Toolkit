@@ -14,15 +14,17 @@
 
 - `Start-Claude` / `Start-VSCode` が入口です
 - 途中で `config/` 配下の JSON を読み、環境変数へ変換します
+- VS Code 向けには `Update-VSCodeSettings` が User Settings へ必要キーだけ反映します
 - その設定を使って AWS profile と Bedrock モデルへつなぎます
 
 ## どう流れるか
 
 1. ユーザーが `Start-Claude` または `Start-VSCode` を実行する
 2. PowerShell モジュールが `config/` 配下の JSON を読む
-3. profile、region、model に対応する環境変数をセットする
-4. AWS CLI profile と AssumeRole を通じて Bedrock へ接続する
-5. Claude Code が Bedrock 上の Claude モデルを使って動作する
+3. VS Code 向けなら `Update-VSCodeSettings` が User Settings を同期する
+4. profile、region、model に対応する環境変数をセットする
+5. AWS CLI profile と AssumeRole を通じて Bedrock へ接続する
+6. Claude Code が Bedrock 上の Claude モデルを使って動作する
 
 ## Mermaid 版
 
@@ -30,7 +32,12 @@
 flowchart TD
     User[User]
     Command[Start-Claude / Start-VSCode]
-    Config[JSON Configuration]
+    Defaults[defaults.json]
+    Profiles[profiles/aws.json]
+    Models[models/*.json]
+    VSCodeTemplate[vscode-settings.json]
+    VSCodeSync[Update-VSCodeSettings]
+    UserSettings[VS Code User Settings]
     Env[Environment Variables]
     Aws[AWS CLI Profile]
     Role[AssumeRole]
@@ -38,8 +45,16 @@ flowchart TD
     Claude[Claude Model]
 
     User --> Command
-    Command --> Config
-    Config --> Env
+    Command --> Defaults
+    Defaults --> Profiles
+    Defaults --> Models
+    Defaults --> VSCodeTemplate
+    Profiles --> VSCodeSync
+    Models --> VSCodeSync
+    VSCodeTemplate --> VSCodeSync
+    VSCodeSync --> UserSettings
+    Profiles --> Env
+    Models --> Env
     Env --> Aws
     Aws --> Role
     Role --> Bedrock

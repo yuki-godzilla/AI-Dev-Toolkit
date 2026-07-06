@@ -69,6 +69,7 @@
 
 - `sonnet5` のような短い名前で扱いながら、実際には長い model ID を利用できる
 - 既定値にしている model と、明示的に切り替える model を同じ粒度で扱える
+- 必要なら CLI 用の `model` と VS Code 用の `claudeCodeModel` を分けて持てる
 
 現状の Bedrock models:
 
@@ -114,11 +115,12 @@
 
 役割:
 
-- `.vscode/settings.json` を生成するときのテンプレート
+- Claude Code for VS Code 向け設定のテンプレート
 
 意味:
 
-- VS Code 側にも同じ AWS profile や model を渡しやすくする
+- `User/settings.json` へ必要なキーだけマージするための正本
+- VS Code 設定をツールキット管理下へ寄せつつ、他のユーザー設定は保持できる
 
 ## 変更時の考え方
 
@@ -126,6 +128,7 @@
 - AWS profile 名が変わった: `profiles/aws.json`
 - 利用モデルを増やしたい: `models/<provider>.json`
 - provider 固有の環境変数を増やしたい: `providers/<provider>.json`
+- Claude Code for VS Code に渡す値を変えたい: `vscode-settings.json`
 
 ## FAQ
 
@@ -143,7 +146,13 @@
 
 現在の既定値は `prod2-BA` / `sonnet5` ですが、ドキュメント上の例では必要に応じて明示指定も併記します。
 
+### VS Code の `settings.json` は直接編集しますか
+
+Claude Code 関連のキーは、基本的に `config/vscode-settings.json` と `Update-VSCodeSettings` で管理します。  
+User Settings 全体を直接上書きしないため、他の VS Code 設定はそのまま残ります。
+
 ## 次に読むページ
 
 - 実際のコマンドを見る: [commands.md](commands.md)
+- VS Code 設定反映を見る: [vscode.md](vscode.md)
 - 仕組みを知る: [architecture.md](architecture.md)

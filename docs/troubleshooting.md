@@ -2,7 +2,8 @@
 
 ## MFA を毎回聞かれる
 
-AWS CLI の profile 設定と認証キャッシュを確認してください。
+`prod2-BA` と `man17` は managed session 前提です。  
+先に `Login-AWS <ProfileAlias>` を実行して `.state/aws/` のセッションを更新し、そのあと `Start-Claude` または `Start-VSCode` を実行してください。
 
 ## Welcome 画面が出る
 
@@ -12,13 +13,45 @@ AWS CLI の profile 設定と認証キャッシュを確認してください。
 
 `CLAUDE_CODE_USE_BEDROCK=1` と `ANTHROPIC_MODEL` の反映を確認してください。
 
+## MFA code callback エラー
+
+下流ツールが元の AWS profile を直接見ているときに起きやすい症状です。
+
+確認ポイント:
+
+- `Get-Environment` の `AWSProfile` が `toolkit-prod2-BA` のような managed profile 名になっているか
+- `Get-Environment` の `AuthMode` が `managed-session` になっているか
+- `Login-AWS prod2-BA` 実行後に `SessionExpiresAt` が入るか
+- `Update-VSCodeSettings` 実行後に `AWS_CONFIG_FILE` と `AWS_SHARED_CREDENTIALS_FILE` が VS Code User Settings に入っているか
+
+`claude` をターミナルから直接実行する場合は、現在の PowerShell セッションの環境変数も重要です。  
+`.bat` で `Login-AWS` した場合、親の PowerShell セッションにある古い `AWS_PROFILE=prod2-BA` は書き換えられません。
+
+同じターミナルで直接 `claude` を使いたい場合:
+
+```powershell
+Import-Module .\AiDevToolkit.psm1 -Force
+Login-AWS prod2-BA
+claude
+```
+
+`.bat` だけで起動する場合:
+
+```powershell
+.\bin\auth\login-prod2-ba.bat
+.\bin\launch\start-claude-profile-prod2-ba.bat
+```
+
+`Login-AWS` は成功時に User Environment と VS Code User Settings も managed profile へ更新します。  
+ただし、すでに開いているターミナルの環境変数は OS の仕様上その場では更新されないため、直打ちする場合は新しいターミナルを開くか、上記のように PowerShell 関数として `Login-AWS` を実行してください。
+
 ## Bedrock 接続失敗
 
 `Test-Bedrock` を実行し、profile と region、権限を確認してください。
 
 ## VS Code に反映されない
 
-`.vscode/settings.json` が生成済みか確認してください。
+`Update-VSCodeSettings` を実行し、VS Code User Settings に Claude Code 用のキーが入っているか確認してください。
 
 ## AWS_PROFILE が空
 

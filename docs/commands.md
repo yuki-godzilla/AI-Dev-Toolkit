@@ -19,6 +19,7 @@
 - `Login-AWS`: AWS 認証状態を確認する
 - `Start-Claude`: Claude Code を起動する
 - `Start-VSCode`: VS Code を起動する
+- `Update-VSCodeSettings`: Claude Code 用の VS Code User Settings を同期する
 - `Use-AwsProfile`: セッション内の AWS profile を切り替える
 - `Use-Model`: セッション内の model を切り替える
 - `Set-Environment`: profile と model をまとめて反映する
@@ -190,12 +191,41 @@ Start-VSCode -Profile man17
 補足:
 
 - 引数なしの `Start-VSCode` は `config/defaults.json` の profile を使います
+- 起動前に `Update-VSCodeSettings` を実行し、Claude Code 用の User Settings を同期します
 
 対応する `.bat`:
 
 - `bin\launch\start-vscode.bat`
 - `bin\launch\start-vscode-profile-prod2-ba.bat`
 - `bin\launch\start-vscode-profile-man17.bat`
+
+## `Update-VSCodeSettings`
+
+概要:
+
+- Claude Code for VS Code に必要な設定を User Settings へ同期したいときに使います
+
+構文:
+
+```powershell
+Update-VSCodeSettings
+Update-VSCodeSettings -Profile <ProfileAlias>
+Update-VSCodeSettings -Profile <ProfileAlias> -Model <ModelAlias>
+```
+
+例:
+
+```powershell
+Update-VSCodeSettings
+Update-VSCodeSettings -Profile prod2-BA
+Update-VSCodeSettings -Profile man17 -Model sonnet46
+```
+
+補足:
+
+- `config/vscode-settings.json` を正本として使います
+- 更新するのは `claudeCode.*` の対象キーだけです
+- User Settings 全体は上書きしません
 
 ## `Use-AwsProfile`
 
@@ -284,6 +314,10 @@ Set-Default -Profile <ProfileAlias> -Model <ModelAlias>
 Set-Default -Profile man17 -Model haiku45
 ```
 
+補足:
+
+- `defaults.json` 更新後に `Update-VSCodeSettings` と User Environment 更新も行います
+
 ## `Test-Bedrock`
 
 概要:
@@ -342,5 +376,6 @@ Start-Claude -Profile prod2-BA -Model haiku45
 ## 次に読むページ
 
 - 設定ファイルを知りたい: [configuration.md](configuration.md)
+- VS Code 反映を知りたい: [vscode.md](vscode.md)
 - 利用環境を見たい: [environments.md](environments.md)
 - 問題を切り分けたい: [troubleshooting.md](troubleshooting.md)

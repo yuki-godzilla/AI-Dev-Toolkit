@@ -73,7 +73,7 @@ pwsh -File .\powershell\Install.ps1
 - モジュール `AiDevToolkit` の配置
 - PowerShell Profile への `Import-Module` 追加
 - ユーザー環境変数の既定値設定
-- `.vscode/settings.json` の生成
+- VS Code User Settings への Claude Code 設定マージ
 
 確認したいこと:
 
