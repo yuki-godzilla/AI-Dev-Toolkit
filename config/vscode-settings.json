@@ -1,10 +1,50 @@
 {
-  "preferredLocation": "workspace",
-  "disableLoginPrompt": true,
-  "environmentVariables": {
-    "AWS_PROFILE": "{profile}",
-    "AWS_REGION": "{region}",
-    "CLAUDE_CODE_USE_BEDROCK": "1",
-    "ANTHROPIC_MODEL": "{model}"
-  }
+  "claudeCode.disableLoginPrompt": true,
+  "claudeCode.preferredLocation": "panel",
+  "claudeCode.environmentVariables": [
+    {
+      "name": "CLAUDE_CODE_USE_BEDROCK",
+      "value": "1"
+    },
+    {
+      "name": "AWS_PROFILE",
+      "value": "${awsProfile}"
+    },
+    {
+      "name": "AWS_DEFAULT_PROFILE",
+      "value": "${awsProfile}"
+    },
+    {
+      "name": "AWS_CONFIG_FILE",
+      "value": "${awsConfigFile}"
+    },
+    {
+      "name": "AWS_SHARED_CREDENTIALS_FILE",
+      "value": "${awsSharedCredentialsFile}"
+    },
+    {
+      "name": "AWS_SDK_LOAD_CONFIG",
+      "value": "1"
+    },
+    {
+      "name": "AWS_REGION",
+      "value": "${region}"
+    },
+    {
+      "name": "AWS_DEFAULT_REGION",
+      "value": "${region}"
+    },
+    {
+      "name": "ANTHROPIC_MODEL",
+      "value": "${claudeCodeModel}"
+    },
+    {
+      "name": "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+      "value": "64000"
+    },
+    {
+      "name": "MAX_THINKING_TOKENS",
+      "value": "1024"
+    }
+  ]
 }

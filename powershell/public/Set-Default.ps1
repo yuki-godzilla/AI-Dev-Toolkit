@@ -18,6 +18,19 @@ function Set-Default {
     }
 
     Write-JsonConfig -RelativePath "defaults.json" -Data $updated
+    $current = Set-SessionEnvironment -Provider $newProvider -Profile $newProfile -Model $newModel -AllowUnauthenticated
+    $userEnvironment = @{}
+    foreach ($property in $current.EnvironmentVariables.PSObject.Properties) {
+        $userEnvironment[$property.Name] = [string]$property.Value
+    }
+    foreach ($optionalKey in @("AWS_CONFIG_FILE", "AWS_SHARED_CREDENTIALS_FILE")) {
+        if (-not $userEnvironment.ContainsKey($optionalKey)) {
+            $userEnvironment[$optionalKey] = $null
+        }
+    }
+
+    Set-UserEnvironment -Values $userEnvironment
+    $null = Update-VSCodeSettings
     Write-ToolkitLog -Message "Defaults updated: provider=$newProvider profile=$newProfile model=$newModel"
     return [PSCustomObject]$updated
 }

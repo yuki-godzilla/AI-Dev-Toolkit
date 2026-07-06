@@ -6,6 +6,7 @@ function Start-VSCode {
         [string]$Model
     )
 
+    $null = Update-VSCodeSettings -Provider $Provider -Profile $Profile -Model $Model
     $current = Set-SessionEnvironment -Provider $Provider -Profile $Profile -Model $Model
 
     if (-not (Test-CommandExists -Name "code")) {
