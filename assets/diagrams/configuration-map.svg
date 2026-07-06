@@ -1,0 +1,22 @@
+<svg width="1200" height="460" viewBox="0 0 1200 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="460" rx="24" fill="#F7F6F2"/>
+  <text x="60" y="76" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="700">設定ファイルのつながり</text>
+  <rect x="60" y="128" width="220" height="110" rx="20" fill="#FFFDF8" stroke="#D4C8AD" stroke-width="2"/>
+  <text x="90" y="180" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">defaults.json</text>
+  <text x="90" y="214" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="18">既定の入口</text>
+  <rect x="340" y="128" width="220" height="110" rx="20" fill="#FFFDF8" stroke="#D4C8AD" stroke-width="2"/>
+  <text x="370" y="180" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">profiles/aws.json</text>
+  <text x="370" y="214" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="18">profile と region</text>
+  <rect x="620" y="128" width="220" height="110" rx="20" fill="#FFFDF8" stroke="#D4C8AD" stroke-width="2"/>
+  <text x="650" y="180" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">models/*.json</text>
+  <text x="650" y="214" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="18">model alias と ID</text>
+  <rect x="900" y="128" width="220" height="110" rx="20" fill="#FFFDF8" stroke="#D4C8AD" stroke-width="2"/>
+  <text x="930" y="180" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">providers/*.json</text>
+  <text x="930" y="214" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="18">provider 固有設定</text>
+  <path d="M280 183H340" stroke="#1F6F61" stroke-width="8" stroke-linecap="round"/>
+  <path d="M560 183H620" stroke="#1F6F61" stroke-width="8" stroke-linecap="round"/>
+  <path d="M840 183H900" stroke="#1F6F61" stroke-width="8" stroke-linecap="round"/>
+  <rect x="250" y="288" width="700" height="114" rx="24" fill="#17313E"/>
+  <text x="290" y="338" fill="#F8EBCD" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">最終的に PowerShell モジュールがこれらを読み込み、</text>
+  <text x="290" y="370" fill="#F8EBCD" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">環境変数へ反映します</text>
+</svg>

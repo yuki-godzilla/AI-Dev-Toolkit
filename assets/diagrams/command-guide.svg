@@ -1,0 +1,32 @@
+<svg width="1200" height="520" viewBox="0 0 1200 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="520" rx="24" fill="#F7F6F2"/>
+  <text x="60" y="76" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="700">どのコマンドを使うか迷ったときの目安</text>
+  <rect x="60" y="132" width="240" height="124" rx="24" fill="#FFFDF8" stroke="#D4C8AD" stroke-width="2"/>
+  <text x="90" y="184" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">状態を知りたい</text>
+  <text x="90" y="220" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="18">Get-Environment</text>
+  <path d="M300 194H360" stroke="#1F6F61" stroke-width="8" stroke-linecap="round"/>
+  <rect x="360" y="132" width="240" height="124" rx="24" fill="#FFFDF8" stroke="#D4C8AD" stroke-width="2"/>
+  <text x="390" y="184" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">認証を確かめたい</text>
+  <text x="390" y="220" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="18">Login-AWS</text>
+  <path d="M600 194H660" stroke="#1F6F61" stroke-width="8" stroke-linecap="round"/>
+  <rect x="660" y="132" width="240" height="124" rx="24" fill="#FFFDF8" stroke="#D4C8AD" stroke-width="2"/>
+  <text x="690" y="184" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">そのまま起動したい</text>
+  <text x="690" y="216" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="17">Start-Claude</text>
+  <text x="690" y="240" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="17">Start-VSCode</text>
+  <path d="M900 194H960" stroke="#1F6F61" stroke-width="8" stroke-linecap="round"/>
+  <rect x="960" y="132" width="180" height="124" rx="24" fill="#17313E"/>
+  <text x="991" y="184" fill="#F8EBCD" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">開発開始</text>
+  <text x="998" y="220" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="18">Ready</text>
+  <rect x="120" y="326" width="280" height="116" rx="24" fill="#E7D8B4"/>
+  <text x="150" y="378" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">profile だけ</text>
+  <text x="150" y="406" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">変えたい</text>
+  <text x="150" y="432" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="18">Use-AwsProfile</text>
+  <rect x="460" y="326" width="280" height="116" rx="24" fill="#E7D8B4"/>
+  <text x="490" y="378" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">model だけ</text>
+  <text x="490" y="406" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">変えたい</text>
+  <text x="490" y="432" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="18">Use-Model</text>
+  <rect x="800" y="326" width="280" height="116" rx="24" fill="#E7D8B4"/>
+  <text x="830" y="378" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">接続を</text>
+  <text x="830" y="406" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">試したい</text>
+  <text x="830" y="432" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="18">Test-Bedrock</text>
+</svg>

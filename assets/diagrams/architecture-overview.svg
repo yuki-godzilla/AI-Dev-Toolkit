@@ -1,0 +1,25 @@
+<svg width="1200" height="420" viewBox="0 0 1200 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="420" rx="24" fill="#F7F6F2"/>
+  <text x="60" y="74" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="700">処理の流れ</text>
+  <rect x="60" y="140" width="150" height="100" rx="22" fill="#FFFDF8" stroke="#D4C8AD" stroke-width="2"/>
+  <text x="103" y="198" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">User</text>
+  <path d="M210 190H270" stroke="#1F6F61" stroke-width="8" stroke-linecap="round"/>
+  <rect x="270" y="140" width="180" height="100" rx="22" fill="#FFFDF8" stroke="#D4C8AD" stroke-width="2"/>
+  <text x="294" y="180" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">Start-Claude</text>
+  <text x="301" y="208" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="17">or</text>
+  <text x="292" y="232" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="17">Start-VSCode</text>
+  <path d="M450 190H510" stroke="#1F6F61" stroke-width="8" stroke-linecap="round"/>
+  <rect x="510" y="140" width="180" height="100" rx="22" fill="#FFFDF8" stroke="#D4C8AD" stroke-width="2"/>
+  <text x="557" y="186" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">Config</text>
+  <text x="542" y="214" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="18">JSON files</text>
+  <path d="M690 190H750" stroke="#1F6F61" stroke-width="8" stroke-linecap="round"/>
+  <rect x="750" y="140" width="180" height="100" rx="22" fill="#FFFDF8" stroke="#D4C8AD" stroke-width="2"/>
+  <text x="790" y="186" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">AWS / Env</text>
+  <text x="772" y="214" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="18">profile and model</text>
+  <path d="M930 190H990" stroke="#1F6F61" stroke-width="8" stroke-linecap="round"/>
+  <rect x="990" y="140" width="150" height="100" rx="22" fill="#17313E"/>
+  <text x="1025" y="198" fill="#F8EBCD" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">Bedrock</text>
+  <rect x="220" y="286" width="760" height="96" rx="22" fill="#E7D8B4"/>
+  <text x="256" y="332" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700">設定をコードから分離しているので、</text>
+  <text x="256" y="360" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700">profile 名変更や model 切り替えに追従しやすい</text>
+</svg>

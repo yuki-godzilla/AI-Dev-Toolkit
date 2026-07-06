@@ -1,0 +1,17 @@
+<svg width="1200" height="420" viewBox="0 0 1200 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="420" rx="24" fill="#F7F6F2"/>
+  <text x="60" y="76" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="700">環境選択の考え方</text>
+  <rect x="90" y="140" width="440" height="190" rx="28" fill="#FFFDF8" stroke="#D4C8AD" stroke-width="2"/>
+  <text x="130" y="194" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700">prod2-BA</text>
+  <text x="130" y="236" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="21">標準の開発導線で使う既定環境</text>
+  <text x="130" y="266" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="21">README と Quickstart の前提</text>
+  <rect x="130" y="286" width="172" height="42" rx="21" fill="#1F6F61"/>
+  <text x="165" y="313" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Default Route</text>
+  <rect x="670" y="140" width="440" height="190" rx="28" fill="#FFFDF8" stroke="#D4C8AD" stroke-width="2"/>
+  <text x="710" y="194" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700">man17</text>
+  <text x="710" y="236" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="21">別環境で確認したいときの切り替え先</text>
+  <text x="710" y="266" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="21">比較や検証を安全に分けたいとき向け</text>
+  <rect x="710" y="286" width="178" height="42" rx="21" fill="#E7D8B4"/>
+  <text x="742" y="313" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Switch Route</text>
+  <text x="414" y="384" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700">迷ったら Get-Environment で現在値を確認</text>
+</svg>

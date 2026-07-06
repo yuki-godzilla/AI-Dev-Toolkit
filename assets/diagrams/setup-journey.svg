@@ -1,0 +1,22 @@
+<svg width="1200" height="360" viewBox="0 0 1200 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="360" rx="24" fill="#F7F6F2"/>
+  <text x="60" y="78" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="700">使い始めの流れ</text>
+  <rect x="60" y="130" width="210" height="130" rx="24" fill="#FFFDF8" stroke="#D4C8AD" stroke-width="2"/>
+  <text x="90" y="184" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">1. Install</text>
+  <text x="90" y="220" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="18">モジュール登録と</text>
+  <text x="90" y="246" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="18">初期設定を実施</text>
+  <path d="M290 195H350" stroke="#1F6F61" stroke-width="8" stroke-linecap="round"/>
+  <rect x="370" y="130" width="210" height="130" rx="24" fill="#FFFDF8" stroke="#D4C8AD" stroke-width="2"/>
+  <text x="400" y="184" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">2. Login-AWS</text>
+  <text x="400" y="220" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="18">認証と profile を</text>
+  <text x="400" y="246" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="18">事前チェック</text>
+  <path d="M600 195H660" stroke="#1F6F61" stroke-width="8" stroke-linecap="round"/>
+  <rect x="680" y="130" width="210" height="130" rx="24" fill="#FFFDF8" stroke="#D4C8AD" stroke-width="2"/>
+  <text x="710" y="184" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700">3. Start-Claude</text>
+  <text x="710" y="220" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="18">Bedrock 向け設定で</text>
+  <text x="710" y="246" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="18">Claude Code 起動</text>
+  <path d="M910 195H970" stroke="#1F6F61" stroke-width="8" stroke-linecap="round"/>
+  <rect x="990" y="130" width="150" height="130" rx="24" fill="#17313E"/>
+  <text x="1022" y="184" fill="#F8EBCD" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">4. Start</text>
+  <text x="1022" y="220" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="18">開発作業へ</text>
+</svg>

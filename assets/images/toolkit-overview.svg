@@ -1,0 +1,41 @@
+<svg width="1200" height="640" viewBox="0 0 1200 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="640" rx="28" fill="#F6F2E8"/>
+  <rect x="36" y="36" width="1128" height="568" rx="24" fill="url(#bg)"/>
+  <rect x="72" y="86" width="420" height="468" rx="28" fill="#FFFDF8" stroke="#D8C9A8" stroke-width="2"/>
+  <text x="108" y="154" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="700">AI Development</text>
+  <text x="108" y="204" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="700">Toolkit</text>
+  <text x="108" y="264" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="24">AWS profile とモデル設定を整理して、</text>
+  <text x="108" y="298" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="24">Claude Code と VS Code を</text>
+  <text x="108" y="332" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="24">迷わず起動できるようにする基盤。</text>
+  <rect x="108" y="386" width="164" height="50" rx="25" fill="#1F6F61"/>
+  <text x="144" y="418" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">Bedrock</text>
+  <rect x="286" y="386" width="148" height="50" rx="25" fill="#E7D8B4"/>
+  <text x="327" y="418" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">VS Code</text>
+  <rect x="542" y="108" width="570" height="112" rx="28" fill="#FFFDF8" stroke="#D8C9A8" stroke-width="2"/>
+  <text x="582" y="156" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700">達成したいこと</text>
+  <text x="582" y="192" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="22">毎回の環境設定ミスを減らし、</text>
+  <text x="582" y="220" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="22">AI 開発の開始を最短化する</text>
+  <rect x="542" y="250" width="172" height="126" rx="24" fill="#FFFDF8" stroke="#D8C9A8" stroke-width="2"/>
+  <text x="572" y="305" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700">1</text>
+  <text x="572" y="344" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="20">JSON で</text>
+  <text x="572" y="372" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="20">設定管理</text>
+  <rect x="741" y="250" width="172" height="126" rx="24" fill="#FFFDF8" stroke="#D8C9A8" stroke-width="2"/>
+  <text x="771" y="305" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700">2</text>
+  <text x="771" y="344" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="20">PowerShell</text>
+  <text x="771" y="372" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="20">で起動統一</text>
+  <rect x="940" y="250" width="172" height="126" rx="24" fill="#FFFDF8" stroke="#D8C9A8" stroke-width="2"/>
+  <text x="970" y="305" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700">3</text>
+  <text x="970" y="344" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="20">VS Code と</text>
+  <text x="970" y="372" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="20">Claude を接続</text>
+  <rect x="542" y="408" width="570" height="124" rx="28" fill="#17313E"/>
+  <text x="582" y="454" fill="#F8EBCD" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700">使い始めの流れ</text>
+  <text x="582" y="490" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="22">Install → Login-AWS</text>
+  <text x="582" y="520" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="22">→ Start-Claude / Start-VSCode</text>
+  <text x="582" y="550" fill="#D8E6EA" font-family="Segoe UI, Arial, sans-serif" font-size="18">セットアップから日常運用まで同じ手順で回せます。</text>
+  <defs>
+    <linearGradient id="bg" x1="52" y1="60" x2="1138" y2="584" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EFE4CA"/>
+      <stop offset="1" stop-color="#E4F0EF"/>
+    </linearGradient>
+  </defs>
+</svg>
