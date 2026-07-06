@@ -15,11 +15,8 @@ set "AIDT_COMMAND=%*"
 pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass -Command ^
   "$ErrorActionPreference = 'Stop';" ^
   "Set-Location -LiteralPath $env:TOOLKIT_ROOT;" ^
-  "if (Get-Module -ListAvailable -Name 'AiDevToolkit') {" ^
-  "  Import-Module AiDevToolkit -Force;" ^
-  "} else {" ^
-  "  Import-Module (Join-Path $env:TOOLKIT_ROOT 'AiDevToolkit.psm1') -Force;" ^
-  "}" ^
+  "$env:AI_DEV_TOOLKIT_HOME = $env:TOOLKIT_ROOT;" ^
+  "Import-Module (Join-Path $env:TOOLKIT_ROOT 'AiDevToolkit.psm1') -Force;" ^
   "& ([scriptblock]::Create($env:AIDT_COMMAND))"
 
 exit /b %errorlevel%

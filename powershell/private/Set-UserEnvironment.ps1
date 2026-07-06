@@ -6,6 +6,12 @@ function Set-UserEnvironment {
     )
 
     foreach ($key in $Values.Keys) {
-        [System.Environment]::SetEnvironmentVariable($key, [string]$Values[$key], "User")
+        $value = $Values[$key]
+        if ($null -eq $value -or [string]::IsNullOrWhiteSpace([string]$value)) {
+            [System.Environment]::SetEnvironmentVariable($key, $null, "User")
+            continue
+        }
+
+        [System.Environment]::SetEnvironmentVariable($key, [string]$value, "User")
     }
 }
