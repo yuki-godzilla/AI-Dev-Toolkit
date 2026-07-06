@@ -1,7 +1,7 @@
 # Environments
 
 このページでは、「どの AWS 環境に向けて作業しているのか」を把握しやすくするために、用意されている profile を整理しています。  
-現在の既定値は `prod2-BA` ですが、このページではどちらを使うときも profile を明示して扱います。
+現在の既定値は `prod2-BA` ですが、このページではどの環境を使うときも profile を明示して扱います。
 
 ## このページでわかること
 
@@ -53,10 +53,31 @@ Login-AWS man17
 Start-Claude -Profile man17
 ```
 
+## Home-ADP
+
+向いている場面:
+
+- AWS profile ではなく Bedrock API キーで Claude を使いたいとき
+- ローカル PC 上の個人用検証環境として始めたいとき
+
+設定:
+
+- 認証方式: `bedrock-api-key`
+- Region: `ap-northeast-1`
+- API キー CSV: `.state/bedrock/Home-ADP/bedrock-long-term-api-key.csv`
+
+よく使う例:
+
+```powershell
+Login-AWS Home-ADP
+Start-Claude -Profile Home-ADP
+```
+
 ## 迷ったときの見分け方
 
 - 現在の既定値どおりに進めるなら `prod2-BA`
 - 別環境で確認したいなら `man17`
+- API キーで始めたいなら `Home-ADP`
 - 今どちらが有効か忘れたら `Get-Environment`
 
 ## 次に読むページ

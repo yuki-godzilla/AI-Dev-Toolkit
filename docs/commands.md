@@ -115,12 +115,14 @@ Login-AWS <ProfileAlias>
 Login-AWS
 Login-AWS prod2-BA
 Login-AWS man17
+Login-AWS Home-ADP
 ```
 
 補足:
 
 - 引数なしの `Login-AWS` は `config/defaults.json` の profile を使います
 - MFA や AssumeRole 周りの問題切り分けに向いています
+- `Home-ADP` のような API キー環境では、`.state/` 配下の CSV を読み込んで Bedrock API キーを検証します
 - 失敗したら [troubleshooting.md](troubleshooting.md) を参照してください
 
 対応する `.bat`:
@@ -128,6 +130,7 @@ Login-AWS man17
 - `bin\auth\login-aws.bat`
 - `bin\auth\login-aws-profile-prod2-ba.bat`
 - `bin\auth\login-aws-profile-man17.bat`
+- `bin\auth\login-aws-profile-home-adp.bat`
 
 ## `Start-Claude`
 
@@ -150,6 +153,7 @@ Start-Claude -Profile <ProfileAlias> -Model <ModelAlias>
 Start-Claude
 Start-Claude -Profile prod2-BA
 Start-Claude -Profile prod2-BA -Model sonnet5
+Start-Claude -Profile Home-ADP
 Start-Claude -Profile man17
 Start-Claude -Profile man17 -Model sonnet46
 Start-Claude -Model haiku45
@@ -163,6 +167,7 @@ Start-Claude -Model haiku45
 
 - `bin\launch\start-claude.bat`
 - `bin\launch\start-claude-profile-prod2-ba.bat`
+- `bin\launch\start-claude-profile-home-adp.bat`
 - `bin\launch\start-claude-profile-man17.bat`
 - `bin\launch\start-claude-model-sonnet5.bat`
 - `bin\launch\start-claude-model-sonnet46.bat`
@@ -185,6 +190,7 @@ Start-VSCode -Profile <ProfileAlias>
 ```powershell
 Start-VSCode
 Start-VSCode -Profile prod2-BA
+Start-VSCode -Profile Home-ADP
 Start-VSCode -Profile man17
 ```
 
@@ -197,6 +203,7 @@ Start-VSCode -Profile man17
 
 - `bin\launch\start-vscode.bat`
 - `bin\launch\start-vscode-profile-prod2-ba.bat`
+- `bin\launch\start-vscode-profile-home-adp.bat`
 - `bin\launch\start-vscode-profile-man17.bat`
 
 ## `Update-VSCodeSettings`

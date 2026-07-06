@@ -23,6 +23,10 @@
       "value": "${awsSharedCredentialsFile}"
     },
     {
+      "name": "AWS_BEARER_TOKEN_BEDROCK",
+      "value": "${awsBearerTokenBedrock}"
+    },
+    {
       "name": "AWS_SDK_LOAD_CONFIG",
       "value": "1"
     },

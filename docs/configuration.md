@@ -53,11 +53,13 @@
 
 - PowerShell 内で使う alias と、実際の AWS CLI profile 名の対応付け
 - region の管理
+- 認証方式ごとの差分管理
 
 意味:
 
 - alias を変えたいときはここを見る
 - 実 profile 名が変わったときもここを直す
+- API キー方式の環境では CSV の配置先もここで管理する
 
 ## models/*.json
 
@@ -91,6 +93,7 @@
 
 - `AWS_PROFILE`
 - `AWS_REGION`
+- `AWS_BEARER_TOKEN_BEDROCK`
 - `CLAUDE_CODE_USE_BEDROCK=1`
 - `ANTHROPIC_MODEL`
 
@@ -98,6 +101,7 @@
 
 - `Login-AWS` で事前に認証状態を確認する
 - `Start-Claude` と `Start-VSCode` は Bedrock 用環境変数を自動反映する
+- `Home-ADP` のような API キー環境では、`.state/` 配下の CSV から `AWS_BEARER_TOKEN_BEDROCK` を読み込む
 
 ### OpenAI
 

@@ -8,5 +8,11 @@
     "profile": "man17",
     "region": "ap-northeast-1",
     "authMode": "managed-session"
+  },
+  "Home-ADP": {
+    "profile": "Home-ADP",
+    "region": "ap-northeast-1",
+    "authMode": "bedrock-api-key",
+    "apiKeyCsvPath": ".state\\bedrock\\Home-ADP\\bedrock-long-term-api-key.csv"
   }
 }

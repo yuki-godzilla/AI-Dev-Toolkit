@@ -17,5 +17,7 @@ function Resolve-ProfileConfig {
         Profile = $profileConfig.profile
         Region = $profileConfig.region
         AuthMode = if ($profileConfig.ContainsKey("authMode")) { [string]$profileConfig.authMode } else { "direct" }
+        ApiKeyCsvPath = if ($profileConfig.ContainsKey("apiKeyCsvPath")) { [string]$profileConfig.apiKeyCsvPath } else { $null }
+        ApiKeyName = if ($profileConfig.ContainsKey("apiKeyName")) { [string]$profileConfig.apiKeyName } else { $null }
     }
 }

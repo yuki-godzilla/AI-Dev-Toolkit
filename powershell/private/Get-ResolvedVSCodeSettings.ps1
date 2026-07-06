@@ -18,6 +18,7 @@ function Get-ResolvedVSCodeSettings {
         $value = $value.Replace('${claudeCodeModel}', [string]$resolved.ModelInfo.VSCodeModel)
         $value = $value.Replace('${awsConfigFile}', [string]($resolved.EnvironmentVariables["AWS_CONFIG_FILE"]))
         $value = $value.Replace('${awsSharedCredentialsFile}', [string]($resolved.EnvironmentVariables["AWS_SHARED_CREDENTIALS_FILE"]))
+        $value = $value.Replace('${awsBearerTokenBedrock}', [string]($resolved.EnvironmentVariables["AWS_BEARER_TOKEN_BEDROCK"]))
 
         if ([string]::IsNullOrWhiteSpace($value)) {
             continue

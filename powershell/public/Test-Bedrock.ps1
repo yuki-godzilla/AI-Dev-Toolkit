@@ -8,13 +8,20 @@ function Test-Bedrock {
     $current = Set-SessionEnvironment -Provider "bedrock" -Profile $Profile -Model $Model
     Write-ToolkitLog -Message "Testing Bedrock connectivity for profile '$($current.AWSProfile)'"
 
-    $awsArguments = @("--profile", $current.AWSProfile)
+    $awsArguments = @()
+    if ($current.AuthMode -ne "bedrock-api-key") {
+        $awsArguments += @("--profile", $current.AWSProfile)
+    }
+
     $awsEnvironment = @{}
     foreach ($property in $current.EnvironmentVariables.PSObject.Properties) {
         $awsEnvironment[$property.Name] = [string]$property.Value
     }
 
-    $stsOutput = Invoke-AwsCli -Arguments (@("sts", "get-caller-identity") + $awsArguments) -EnvironmentVariables $awsEnvironment
+    $stsOutput = $null
+    if ($current.AuthMode -ne "bedrock-api-key") {
+        $stsOutput = Invoke-AwsCli -Arguments (@("sts", "get-caller-identity") + $awsArguments) -EnvironmentVariables $awsEnvironment
+    }
 
     $bedrockOk = $true
     try {
@@ -26,9 +33,10 @@ function Test-Bedrock {
     }
 
     return [PSCustomObject]@{
-        AWSIdentityVerified = [bool]$stsOutput
+        AWSIdentityVerified = if ($current.AuthMode -eq "bedrock-api-key") { $null } else { [bool]$stsOutput }
         BedrockListModelsSucceeded = $bedrockOk
         Region = $current.Region
         ModelId = $current.ModelId
+        AuthMode = $current.AuthMode
     }
 }

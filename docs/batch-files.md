@@ -38,6 +38,8 @@ bin\launch\start-claude-profile-prod2-ba.bat
 
 - `bin\auth\login-aws-profile-man17.bat`
 - `bin\launch\start-claude-profile-man17.bat`
+- `bin\auth\login-aws-profile-home-adp.bat`
+- `bin\launch\start-claude-profile-home-adp.bat`
 
 ## 方針
 
@@ -89,6 +91,7 @@ bin/
 - `login-aws.bat`
 - `login-aws-profile-prod2-ba.bat`
 - `login-aws-profile-man17.bat`
+- `login-aws-profile-home-adp.bat`
 
 用途:
 
@@ -99,11 +102,13 @@ bin/
 
 - `start-claude.bat`
 - `start-claude-profile-prod2-ba.bat`
+- `start-claude-profile-home-adp.bat`
 - `start-claude-profile-man17.bat`
 - `start-claude-model-sonnet5.bat`
 - `start-claude-model-sonnet46.bat`
 - `start-vscode.bat`
 - `start-vscode-profile-prod2-ba.bat`
+- `start-vscode-profile-home-adp.bat`
 - `start-vscode-profile-man17.bat`
 
 用途:
@@ -118,6 +123,7 @@ bin/
 - profile を固定するものは `start-<tool>-profile-<alias>.bat`
 - model を固定するものは `start-<tool>-model-<alias>.bat`
 - AWS 認証を profile 固定で行うものは `login-aws-profile-<alias>.bat`
+- `Home-ADP` は `.state/bedrock/Home-ADP/bedrock-long-term-api-key.csv` を読んで Bedrock API キーを検証します
 
 補足:
 

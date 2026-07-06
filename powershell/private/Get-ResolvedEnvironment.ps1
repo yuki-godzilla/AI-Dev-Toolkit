@@ -30,6 +30,7 @@ function Get-ResolvedEnvironment {
 
     $requiresLogin = $false
     $managedContext = $null
+    $apiKeyContext = $null
 
     if ($profileInfo.AuthMode -eq "managed-session") {
         $managedContext = Get-ManagedAwsProfileContext -ProfileInfo $profileInfo
@@ -38,6 +39,10 @@ function Get-ResolvedEnvironment {
         $environmentVariables.AWS_CONFIG_FILE = $managedContext.ConfigPath
         $environmentVariables.AWS_SHARED_CREDENTIALS_FILE = $managedContext.CredentialsPath
         $requiresLogin = -not $managedContext.HasValidSession
+    }
+    elseif ($profileInfo.AuthMode -eq "bedrock-api-key") {
+        $apiKeyContext = Get-BedrockApiKeyContext -ProfileInfo $profileInfo
+        $environmentVariables.AWS_BEARER_TOKEN_BEDROCK = $apiKeyContext.ApiKey
     }
     else {
         $environmentVariables.AWS_PROFILE = $profileInfo.Profile
@@ -51,5 +56,6 @@ function Get-ResolvedEnvironment {
         EnvironmentVariables = $environmentVariables
         RequiresLogin = $requiresLogin
         ManagedContext = $managedContext
+        ApiKeyContext = $apiKeyContext
     }
 }

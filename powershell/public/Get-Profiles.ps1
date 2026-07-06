@@ -8,6 +8,7 @@ function Get-Profiles {
             Alias = $entry.Key
             AWSProfile = $entry.Value.profile
             Region = $entry.Value.region
+            AuthMode = if ($entry.Value.ContainsKey("authMode")) { $entry.Value.authMode } else { "direct" }
         }
     }
 }

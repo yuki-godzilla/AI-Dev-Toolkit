@@ -63,6 +63,9 @@ Windows で Claude Code、Amazon Bedrock、AWS CLI、VS Code をつなぎ、AI �
 `prod2-BA` と `man17` は踏み台前提の特殊環境なので、下流ツールへ元の AWS profile をそのまま渡しません。  
 先に `Login-AWS` で toolkit 管理の一時セッションへ変換し、その後 `Start-Claude` または `Start-VSCode` を実行します。
 
+`Home-ADP` は Bedrock API キー用のローカル環境です。  
+API キー CSV は `.state/bedrock/Home-ADP/bedrock-long-term-api-key.csv` に置き、`Login-AWS Home-ADP` で検証してから起動します。
+
 ## 既定値
 
 - Provider: `bedrock`
@@ -78,7 +81,9 @@ Get-Profiles
 Get-Models
 Get-Environment
 Login-AWS prod2-BA
+Login-AWS Home-ADP
 Start-Claude -Profile prod2-BA -Model sonnet5
+Start-Claude -Profile Home-ADP -Model sonnet5
 Start-Claude -Profile man17 -Model sonnet46
 Start-VSCode -Profile prod2-BA
 Test-Bedrock
