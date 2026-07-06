@@ -16,5 +16,6 @@ function Resolve-ProfileConfig {
         Name = $profileName
         Profile = $profileConfig.profile
         Region = $profileConfig.region
+        AuthMode = if ($profileConfig.ContainsKey("authMode")) { [string]$profileConfig.authMode } else { "direct" }
     }
 }

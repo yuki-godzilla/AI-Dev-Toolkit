@@ -3,37 +3,36 @@ function Set-SessionEnvironment {
     param(
         [string]$Provider,
         [string]$Profile,
-        [string]$Model
+        [string]$Model,
+        [switch]$AllowUnauthenticated
     )
 
-    $providerInfo = Get-ProviderConfig -Name $Provider
-    $profileInfo = Resolve-ProfileConfig -Name $Profile
-    $modelInfo = Resolve-ModelConfig -Provider $providerInfo.Name -Name $Model
+    $resolved = Get-ResolvedEnvironment -Provider $Provider -Profile $Profile -Model $Model
+    if ($resolved.RequiresLogin -and (-not $AllowUnauthenticated)) {
+        throw "Profile '$($resolved.ProfileInfo.Name)' requires a managed AWS session. Run 'Login-AWS $($resolved.ProfileInfo.Name)' first."
+    }
 
-    $env:AI_PROVIDER = $providerInfo.Name
-    $env:AWS_PROFILE = $profileInfo.Profile
-    $env:AWS_REGION = $profileInfo.Region
-    $env:ANTHROPIC_MODEL = $modelInfo.Model
+    foreach ($name in @("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_SESSION_TOKEN", "AWS_CONFIG_FILE", "AWS_SHARED_CREDENTIALS_FILE")) {
+        Remove-Item -Path "Env:$name" -ErrorAction SilentlyContinue
+    }
 
-    foreach ($key in $providerInfo.Config.env.Keys) {
-        Set-Item -Path "Env:$key" -Value ([string]$providerInfo.Config.env[$key])
+    foreach ($entry in $resolved.EnvironmentVariables.GetEnumerator()) {
+        Set-Item -Path "Env:$($entry.Key)" -Value ([string]$entry.Value)
     }
 
     return [PSCustomObject]@{
-        Provider = $providerInfo.Name
-        ProviderDisplayName = $providerInfo.Config.displayName
-        ProfileAlias = $profileInfo.Name
-        AWSProfile = $profileInfo.Profile
-        Region = $profileInfo.Region
-        ModelAlias = $modelInfo.Name
-        ModelDisplayName = $modelInfo.DisplayName
-        ModelId = $modelInfo.Model
-        EnvironmentVariables = [PSCustomObject]@{
-            AI_PROVIDER = $env:AI_PROVIDER
-            AWS_PROFILE = $env:AWS_PROFILE
-            AWS_REGION = $env:AWS_REGION
-            CLAUDE_CODE_USE_BEDROCK = $env:CLAUDE_CODE_USE_BEDROCK
-            ANTHROPIC_MODEL = $env:ANTHROPIC_MODEL
-        }
+        Provider = $resolved.ProviderInfo.Name
+        ProviderDisplayName = $resolved.ProviderInfo.Config.displayName
+        ProfileAlias = $resolved.ProfileInfo.Name
+        AWSProfile = [string]$resolved.EnvironmentVariables.AWS_PROFILE
+        SourceAWSProfile = $resolved.ProfileInfo.Profile
+        Region = $resolved.ProfileInfo.Region
+        ModelAlias = $resolved.ModelInfo.Name
+        ModelDisplayName = $resolved.ModelInfo.DisplayName
+        ModelId = $resolved.ModelInfo.Model
+        AuthMode = $resolved.ProfileInfo.AuthMode
+        RequiresLogin = $resolved.RequiresLogin
+        SessionExpiresAt = if ($resolved.ManagedContext) { $resolved.ManagedContext.ExpiresAt } else { $null }
+        EnvironmentVariables = [PSCustomObject]$resolved.EnvironmentVariables
     }
 }

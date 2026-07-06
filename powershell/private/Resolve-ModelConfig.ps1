@@ -16,6 +16,7 @@ function Resolve-ModelConfig {
     return @{
         Name = $modelName
         Model = $modelConfig.model
+        VSCodeModel = if ($modelConfig.ContainsKey("claudeCodeModel")) { $modelConfig.claudeCodeModel } else { $modelConfig.model }
         DisplayName = $modelConfig.displayName
         Provider = $providerName
     }

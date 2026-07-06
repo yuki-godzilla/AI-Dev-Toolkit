@@ -3,16 +3,8 @@ function Get-Environment {
     param()
 
     $provider = if ($env:AI_PROVIDER) { $env:AI_PROVIDER } else { (Get-DefaultConfig).provider }
-    $profileAlias = (Get-DefaultConfig).profile
-    $modelAlias = (Get-DefaultConfig).model
-
-    $profiles = Read-JsonConfig -RelativePath "profiles\aws.json"
-    foreach ($entry in $profiles.GetEnumerator()) {
-        if ($entry.Value.profile -eq $env:AWS_PROFILE) {
-            $profileAlias = $entry.Key
-            break
-        }
-    }
+    $profileAlias = if ($env:AI_PROFILE_ALIAS) { $env:AI_PROFILE_ALIAS } else { (Get-DefaultConfig).profile }
+    $modelAlias = if ($env:AI_MODEL_ALIAS) { $env:AI_MODEL_ALIAS } else { (Get-DefaultConfig).model }
 
     $providerModels = Read-JsonConfig -RelativePath "models\$provider.json"
     foreach ($entry in $providerModels.GetEnumerator()) {
@@ -22,6 +14,6 @@ function Get-Environment {
         }
     }
 
-    $current = Set-SessionEnvironment -Provider $provider -Profile $profileAlias -Model $modelAlias
+    $current = Set-SessionEnvironment -Provider $provider -Profile $profileAlias -Model $modelAlias -AllowUnauthenticated
     return $current
 }
