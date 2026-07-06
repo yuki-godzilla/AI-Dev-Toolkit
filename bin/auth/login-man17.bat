@@ -1,4 +1,5 @@
 @echo off
 setlocal
-call "%~dp0..\_run_pwsh.bat" Login-AWS man17
+rem Compatibility wrapper. Prefer login-aws-profile-man17.bat.
+call "%~dp0login-aws-profile-man17.bat"
 exit /b %errorlevel%

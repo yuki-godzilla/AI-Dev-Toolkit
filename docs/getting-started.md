@@ -1,7 +1,8 @@
 # Getting Started
 
-このページは、初回セットアップを失敗しにくい順番で進めるためのガイドです。  
-最短で動かすだけなら `quickstart.md` で十分ですが、途中で迷いたくない場合はこちらを先に読むのがおすすめです。
+このページは、初回セットアップを失敗しにくい順番で進めるための詳細ガイドです。  
+最短で動かすだけなら `quickstart.md` を先に読むのがおすすめです。  
+このページでは、その最短手順に確認ポイントと補足説明を足しています。
 
 ![setup journey](../assets/diagrams/setup-journey.svg)
 
@@ -10,6 +11,12 @@
 - 初回セットアップの流れ
 - 各ステップで何を確認すればよいか
 - つまずいたときに次にどこを見るべきか
+
+## このページを読むべき人
+
+- 初回導入を手順どおり確実に進めたい人
+- コマンドを打つだけでなく、各ステップの意味も把握したい人
+- `quickstart.md` だけでは少し不安な人
 
 ## 前提ツール
 
@@ -21,6 +28,8 @@
 
 ## セットアップ全体の流れ
 
+先に最短手順だけ見たい場合は `quickstart.md`、`.bat` で始めたい場合は `batch-files.md` を参照してください。
+
 1. AWS CLI 側で profile を確認する
 2. リポジトリを配置する
 3. `Install.ps1` を実行する
@@ -31,7 +40,8 @@
 
 ## ステップ 1: AWS profile を確認する
 
-このリポジトリの既定値は `prod2-BA` です。  
+このリポジトリの現在の既定 profile は `prod2-BA` です。  
+ただし、どの profile を使うかは手順の中で明示して進めます。  
 環境切り替え用として `man17` も利用できます。
 
 実行するコマンド:
@@ -126,37 +136,38 @@ Login-AWS prod2-BA
 `Claude Code` から始める場合:
 
 ```powershell
-Start-Claude
+Start-Claude -Profile prod2-BA -Model sonnet5
 ```
 
 `VS Code` から始める場合:
 
 ```powershell
-Start-VSCode
+Start-VSCode -Profile prod2-BA
 ```
 
 バッチファイルで起動する場合:
 
 ```bat
-bin\launch\start-claude.bat
-bin\launch\start-vscode.bat
+bin\launch\start-claude-profile-prod2-ba.bat
+bin\launch\start-vscode-profile-prod2-ba.bat
 ```
 
 確認したいこと:
 
-- 起動後のセッションが `prod2-BA` / `sonnet5` 前提で始まる
+- 明示した profile / model で起動できる
+- 引数なしコマンドや汎用 `.bat` は `config/defaults.json` の値を使う
 
 ## 困ったとき
 
 - コマンドが見つからない: `Import-Module AiDevToolkit` を再実行
 - Bedrock へつながらない: `Test-Bedrock` を実行
 - 設定の意味を知りたい: [configuration.md](configuration.md)
-- 日常運用を見たい: [runbook.md](runbook.md)
+- 日常運用を見たい: [commands.md](commands.md)
 - エラーを切り分けたい: [troubleshooting.md](troubleshooting.md)
 
 ## 次に読むページ
 
 - 最短手順だけ見たい: [quickstart.md](quickstart.md)
+- `.bat` で始めたい: [batch-files.md](batch-files.md)
 - コマンドを使い分けたい: [commands.md](commands.md)
 - 仕組みを知りたい: [architecture.md](architecture.md)
-- バッチファイルで使いたい: [batch-files.md](batch-files.md)

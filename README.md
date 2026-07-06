@@ -10,8 +10,8 @@ Windows で Claude Code、Amazon Bedrock、AWS CLI、VS Code をつなぎ、AI �
 ## この README でわかること
 
 - このツールで何を達成したいのか
-- 最短で動かすための入口
-- どのドキュメントから読めばよいか
+- どの入口から始めればよいか
+- どのドキュメントに何を任せているか
 
 ## このツールでできること
 
@@ -28,35 +28,27 @@ Windows で Claude Code、Amazon Bedrock、AWS CLI、VS Code をつなぎ、AI �
 - Bedrock を使う人と、将来 OpenAI などを使う人で共通の土台を持ちたい
 - README だけでなく、運用ドキュメントとして残せる形にしたい
 
-## 最初にやること
+## 入口ガイド
 
-```powershell
-pwsh -File .\powershell\Install.ps1
-Import-Module AiDevToolkit
-Get-Environment
-Login-AWS prod2-BA
-Start-Claude
-```
+最初に読むページを、目的ごとに分けています。
 
-成功確認の目安:
+- 5分で最短起動したい: [docs/quickstart.md](docs/quickstart.md)
+- 初回導入を手順どおり確実に進めたい: [docs/getting-started.md](docs/getting-started.md)
+- `.bat` だけで始めたい: [docs/batch-files.md](docs/batch-files.md)
+- 設定値を変えたい: [docs/configuration.md](docs/configuration.md)
+- 使えるコマンドを見たい: [docs/commands.md](docs/commands.md)
+- 問題が起きたときに切り分けたい: [docs/troubleshooting.md](docs/troubleshooting.md)
 
-- `Import-Module AiDevToolkit` がエラーにならない
-- `Get-Environment` に `prod2-BA` と `sonnet5` が表示される
-- `Login-AWS prod2-BA` で AWS アカウント情報が返る
+## 最初のおすすめ
+
+初回は、まず [docs/quickstart.md](docs/quickstart.md) から始めるのがおすすめです。  
+途中で意味や確認ポイントも知りたくなったら、詳細版の [docs/getting-started.md](docs/getting-started.md) を見てください。
 
 補足:
 
-- `Import-Module` 時の unapproved verbs warning は失敗ではありません
-- VS Code から始めたい場合は `Start-Claude` の代わりに `Start-VSCode` を使います
-
-バッチファイルから始めたい場合:
-
-```bat
-bin\setup\install-toolkit.bat
-bin\check\get-environment.bat
-bin\auth\login-prod2-ba.bat
-bin\launch\start-claude.bat
-```
+- このリポジトリの現在の既定値は `prod2-BA` と `sonnet5` です
+- ただし、どの profile と model を使うかは手順やショートカット名でできるだけ明示しています
+- 引数なしコマンドや汎用 `.bat` は `config/defaults.json` の値を使います
 
 ## まず何が起きるのか
 
@@ -72,9 +64,9 @@ bin\launch\start-claude.bat
 ## 既定値
 
 - Provider: `bedrock`
-- AWS profile: `prod2-BA`
+- AWS profile: `prod2-BA` (`config/defaults.json` で変更可能)
 - Region: `ap-northeast-1`
-- Model alias: `sonnet5`
+- Model alias: `sonnet5` (`config/defaults.json` で変更可能)
 - Model ID: `global.anthropic.claude-sonnet-5`
 
 ## よく使うコマンド
@@ -84,33 +76,24 @@ Get-Profiles
 Get-Models
 Get-Environment
 Login-AWS prod2-BA
-Start-Claude
+Start-Claude -Profile prod2-BA -Model sonnet5
 Start-Claude -Profile man17 -Model sonnet46
-Start-VSCode
+Start-VSCode -Profile prod2-BA
 Test-Bedrock
 ```
 
 それぞれの使いどころは [docs/commands.md](docs/commands.md) に整理しています。
 
-## どこから読むか
+## ドキュメントの役割
 
-初めて使う人向け:
-
-- [docs/getting-started.md](docs/getting-started.md)
-- [docs/quickstart.md](docs/quickstart.md)
-- [docs/batch-files.md](docs/batch-files.md)
-
-設定を変えたい人向け:
-
-- [docs/configuration.md](docs/configuration.md)
-- [docs/environments.md](docs/environments.md)
-- [docs/commands.md](docs/commands.md)
-
-仕組みを理解したい人向け:
-
-- [docs/architecture.md](docs/architecture.md)
-- [docs/providers.md](docs/providers.md)
-- [docs/runbook.md](docs/runbook.md)
+- [docs/quickstart.md](docs/quickstart.md): 最短手順の正本
+- [docs/getting-started.md](docs/getting-started.md): 初回導入の詳細ガイド
+- [docs/batch-files.md](docs/batch-files.md): `.bat` 利用者向けの入口
+- [docs/commands.md](docs/commands.md): 日常運用コマンドのリファレンス
+- [docs/configuration.md](docs/configuration.md): どの設定をどの JSON で変えるか
+- [docs/environments.md](docs/environments.md): 利用可能な profile の使い分け
+- [docs/troubleshooting.md](docs/troubleshooting.md): 問題発生時の切り分け
+- [docs/architecture.md](docs/architecture.md): 内部構造の理解
 
 ## リポジトリの見方
 

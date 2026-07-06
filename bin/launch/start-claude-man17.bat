@@ -1,4 +1,5 @@
 @echo off
 setlocal
-call "%~dp0..\_run_pwsh.bat" Start-Claude -Profile man17
+rem Compatibility wrapper. Prefer start-claude-profile-man17.bat.
+call "%~dp0start-claude-profile-man17.bat"
 exit /b %errorlevel%

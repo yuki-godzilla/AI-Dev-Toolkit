@@ -1,4 +1,5 @@
 @echo off
 setlocal
-call "%~dp0..\_run_pwsh.bat" Start-Claude -Model sonnet46
+rem Compatibility wrapper. Prefer start-claude-model-sonnet46.bat.
+call "%~dp0start-claude-model-sonnet46.bat"
 exit /b %errorlevel%

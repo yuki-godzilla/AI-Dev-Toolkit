@@ -3,7 +3,7 @@
   <text x="60" y="76" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="700">環境選択の考え方</text>
   <rect x="90" y="140" width="440" height="190" rx="28" fill="#FFFDF8" stroke="#D4C8AD" stroke-width="2"/>
   <text x="130" y="194" fill="#17313E" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700">prod2-BA</text>
-  <text x="130" y="236" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="21">標準の開発導線で使う既定環境</text>
+  <text x="130" y="236" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="21">現在の既定値として設定している profile</text>
   <text x="130" y="266" fill="#5C6770" font-family="Segoe UI, Arial, sans-serif" font-size="21">README と Quickstart の前提</text>
   <rect x="130" y="286" width="172" height="42" rx="21" fill="#1F6F61"/>
   <text x="165" y="313" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Default Route</text>

@@ -1,4 +1,5 @@
 @echo off
 setlocal
-call "%~dp0..\_run_pwsh.bat" Login-AWS prod2-BA
+rem Compatibility wrapper. Prefer login-aws-profile-prod2-ba.bat.
+call "%~dp0login-aws-profile-prod2-ba.bat"
 exit /b %errorlevel%
