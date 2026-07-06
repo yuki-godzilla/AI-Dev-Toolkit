@@ -104,25 +104,29 @@ Get-Environment
 構文:
 
 ```powershell
+Login-AWS
 Login-AWS <ProfileAlias>
 ```
 
 例:
 
 ```powershell
+Login-AWS
 Login-AWS prod2-BA
 Login-AWS man17
 ```
 
 補足:
 
+- 引数なしの `Login-AWS` は `config/defaults.json` の profile を使います
 - MFA や AssumeRole 周りの問題切り分けに向いています
 - 失敗したら [troubleshooting.md](troubleshooting.md) を参照してください
 
 対応する `.bat`:
 
-- `bin\auth\login-prod2-ba.bat`
-- `bin\auth\login-man17.bat`
+- `bin\auth\login-aws.bat`
+- `bin\auth\login-aws-profile-prod2-ba.bat`
+- `bin\auth\login-aws-profile-man17.bat`
 
 ## `Start-Claude`
 
@@ -143,16 +147,24 @@ Start-Claude -Profile <ProfileAlias> -Model <ModelAlias>
 
 ```powershell
 Start-Claude
+Start-Claude -Profile prod2-BA
+Start-Claude -Profile prod2-BA -Model sonnet5
 Start-Claude -Profile man17
 Start-Claude -Profile man17 -Model sonnet46
 Start-Claude -Model haiku45
 ```
 
+補足:
+
+- 引数なしの `Start-Claude` は `config/defaults.json` の profile と model を使います
+
 対応する `.bat`:
 
 - `bin\launch\start-claude.bat`
-- `bin\launch\start-claude-man17.bat`
-- `bin\launch\start-claude-sonnet46.bat`
+- `bin\launch\start-claude-profile-prod2-ba.bat`
+- `bin\launch\start-claude-profile-man17.bat`
+- `bin\launch\start-claude-model-sonnet5.bat`
+- `bin\launch\start-claude-model-sonnet46.bat`
 
 ## `Start-VSCode`
 
@@ -171,12 +183,19 @@ Start-VSCode -Profile <ProfileAlias>
 
 ```powershell
 Start-VSCode
+Start-VSCode -Profile prod2-BA
 Start-VSCode -Profile man17
 ```
+
+補足:
+
+- 引数なしの `Start-VSCode` は `config/defaults.json` の profile を使います
 
 対応する `.bat`:
 
 - `bin\launch\start-vscode.bat`
+- `bin\launch\start-vscode-profile-prod2-ba.bat`
+- `bin\launch\start-vscode-profile-man17.bat`
 
 ## `Use-AwsProfile`
 
@@ -294,8 +313,34 @@ Test-Bedrock -Profile man17 -Model sonnet46
 
 - `bin\check\test-bedrock.bat`
 
+## よくある運用パターン
+
+日常的には、コマンド単体より次の組み合わせで使うことが多いです。
+
+### 毎日の作業開始
+
+```powershell
+Login-AWS prod2-BA
+Start-VSCode -Profile prod2-BA
+Start-Claude -Profile prod2-BA -Model sonnet5
+```
+
+### AWS 環境を切り替える
+
+```powershell
+Use-AwsProfile man17
+Start-Claude -Profile man17
+```
+
+### model を切り替える
+
+```powershell
+Use-Model haiku45
+Start-Claude -Profile prod2-BA -Model haiku45
+```
+
 ## 次に読むページ
 
 - 設定ファイルを知りたい: [configuration.md](configuration.md)
 - 利用環境を見たい: [environments.md](environments.md)
-- 日常運用を見る: [runbook.md](runbook.md)
+- 問題を切り分けたい: [troubleshooting.md](troubleshooting.md)
