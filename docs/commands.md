@@ -25,6 +25,13 @@
 - `Set-Default`: 既定値を変更する
 - `Test-Bedrock`: Bedrock 接続を確認する
 
+## バッチファイルとの関係
+
+- 起動、認証、確認系のコマンドには `bin/` 配下の `.bat` を用意しています
+- セッション状態だけを変えるコマンドは `.bat` より PowerShell 直実行が向いています
+
+詳しくは [batch-files.md](batch-files.md) を参照してください。
+
 ## `Get-Profiles`
 
 概要:
@@ -41,6 +48,10 @@ Get-Profiles
 
 - `Start-Claude -Profile ...` に何を渡せるか見たいとき
 
+対応する `.bat`:
+
+- `bin\check\get-profiles.bat`
+
 ## `Get-Models`
 
 概要:
@@ -56,6 +67,10 @@ Get-Models
 よく使う場面:
 
 - `sonnet46` や `haiku45` へ切り替える前
+
+対応する `.bat`:
+
+- `bin\check\get-models.bat`
 
 ## `Get-Environment`
 
@@ -75,6 +90,10 @@ Get-Environment
 - `AWSProfile`
 - `Region`
 - `ModelAlias`
+
+対応する `.bat`:
+
+- `bin\check\get-environment.bat`
 
 ## `Login-AWS`
 
@@ -100,6 +119,11 @@ Login-AWS man17
 - MFA や AssumeRole 周りの問題切り分けに向いています
 - 失敗したら [troubleshooting.md](troubleshooting.md) を参照してください
 
+対応する `.bat`:
+
+- `bin\auth\login-prod2-ba.bat`
+- `bin\auth\login-man17.bat`
+
 ## `Start-Claude`
 
 概要:
@@ -124,6 +148,12 @@ Start-Claude -Profile man17 -Model sonnet46
 Start-Claude -Model haiku45
 ```
 
+対応する `.bat`:
+
+- `bin\launch\start-claude.bat`
+- `bin\launch\start-claude-man17.bat`
+- `bin\launch\start-claude-sonnet46.bat`
+
 ## `Start-VSCode`
 
 概要:
@@ -144,6 +174,10 @@ Start-VSCode
 Start-VSCode -Profile man17
 ```
 
+対応する `.bat`:
+
+- `bin\launch\start-vscode.bat`
+
 ## `Use-AwsProfile`
 
 概要:
@@ -161,6 +195,10 @@ Use-AwsProfile <ProfileAlias>
 ```powershell
 Use-AwsProfile man17
 ```
+
+補足:
+
+- このコマンドは現在のシェル状態を変えるため、`.bat` ショートカットより PowerShell 直実行が向いています
 
 ## `Use-Model`
 
@@ -181,6 +219,10 @@ Use-Model sonnet46
 Use-Model haiku45
 ```
 
+補足:
+
+- このコマンドは現在のシェル状態を変えるため、`.bat` ショートカットより PowerShell 直実行が向いています
+
 ## `Set-Environment`
 
 概要:
@@ -200,6 +242,10 @@ Set-Environment -Profile <ProfileAlias> -Model <ModelAlias>
 Set-Environment
 Set-Environment -Profile man17 -Model sonnet46
 ```
+
+補足:
+
+- このコマンドは現在のシェル状態を変えるため、`.bat` ショートカットより PowerShell 直実行が向いています
 
 ## `Set-Default`
 
@@ -243,6 +289,10 @@ Test-Bedrock -Profile man17 -Model sonnet46
 
 - AWS 認証は通るのにモデル利用が不安なときに有効です
 - 失敗したら [troubleshooting.md](troubleshooting.md) を参照してください
+
+対応する `.bat`:
+
+- `bin\check\test-bedrock.bat`
 
 ## 次に読むページ
 

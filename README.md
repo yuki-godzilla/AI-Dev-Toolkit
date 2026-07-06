@@ -49,6 +49,15 @@ Start-Claude
 - `Import-Module` 時の unapproved verbs warning は失敗ではありません
 - VS Code から始めたい場合は `Start-Claude` の代わりに `Start-VSCode` を使います
 
+バッチファイルから始めたい場合:
+
+```bat
+bin\setup\install-toolkit.bat
+bin\check\get-environment.bat
+bin\auth\login-prod2-ba.bat
+bin\launch\start-claude.bat
+```
+
 ## まず何が起きるのか
 
 `Install.ps1` を実行すると、次の準備をまとめて行います。
@@ -89,6 +98,7 @@ Test-Bedrock
 
 - [docs/getting-started.md](docs/getting-started.md)
 - [docs/quickstart.md](docs/quickstart.md)
+- [docs/batch-files.md](docs/batch-files.md)
 
 設定を変えたい人向け:
 

@@ -69,6 +69,12 @@ pwsh -File .\powershell\Install.ps1
 
 - `AiDevToolkit installed to ...` が表示される
 
+バッチファイルで実行する場合:
+
+```bat
+bin\setup\install-toolkit.bat
+```
+
 ## ステップ 4: モジュールを読み込む
 
 新しい PowerShell セッションを開いて、必要なら明示的に読み込みます。
@@ -129,6 +135,13 @@ Start-Claude
 Start-VSCode
 ```
 
+バッチファイルで起動する場合:
+
+```bat
+bin\launch\start-claude.bat
+bin\launch\start-vscode.bat
+```
+
 確認したいこと:
 
 - 起動後のセッションが `prod2-BA` / `sonnet5` 前提で始まる
@@ -146,3 +159,4 @@ Start-VSCode
 - 最短手順だけ見たい: [quickstart.md](quickstart.md)
 - コマンドを使い分けたい: [commands.md](commands.md)
 - 仕組みを知りたい: [architecture.md](architecture.md)
+- バッチファイルで使いたい: [batch-files.md](batch-files.md)
