@@ -83,6 +83,10 @@ Get-Models
 
 ```powershell
 Get-Environment
+Get-Environment -Source Auto
+Get-Environment -Source Process
+Get-Environment -Source User
+Get-Environment -Source Default
 ```
 
 確認したい項目:
@@ -91,6 +95,12 @@ Get-Environment
 - `AWSProfile`
 - `Region`
 - `ModelAlias`
+
+補足:
+
+- 既定の `-Source Auto` は、現在の PowerShell セッションと User Environment のうち、より新しく更新された側を採用します
+- `.bat` で `Login-AWS` や `Start-VSCode` を実行したあとに古いターミナルで `Get-Environment` を打っても、User Environment 側が新しければそちらへ自動で寄せます
+- どちらを見ているかは `EnvironmentSource` で確認できます
 
 対応する `.bat`:
 
@@ -125,6 +135,7 @@ Login-AWS Home-ADP-IAM
 - MFA や AssumeRole 周りの問題切り分けに向いています
 - `Home-ADP-API` のような API キー環境では、`.state/` 配下の CSV を読み込んで Bedrock API キーを検証します
 - `Home-ADP-IAM` のような IAM アクセスキー環境では、`~/.aws/credentials` の該当 profile（`home-adp-dev`）で `sts get-caller-identity` を確認します
+- 成功時は User Environment と VS Code User Settings も切り替え先に合わせて更新します
 - 失敗したら [troubleshooting.md](troubleshooting.md) を参照してください
 
 対応する `.bat`:

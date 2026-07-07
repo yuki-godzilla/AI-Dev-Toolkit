@@ -14,4 +14,6 @@ function Set-UserEnvironment {
 
         [System.Environment]::SetEnvironmentVariable($key, [string]$value, "User")
     }
+
+    [System.Environment]::SetEnvironmentVariable("AI_USER_ENV_UPDATED_AT", [DateTimeOffset]::UtcNow.ToString("o"), "User")
 }

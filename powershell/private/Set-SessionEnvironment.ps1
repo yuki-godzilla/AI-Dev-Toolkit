@@ -19,6 +19,7 @@ function Set-SessionEnvironment {
     foreach ($entry in $resolved.EnvironmentVariables.GetEnumerator()) {
         Set-Item -Path "Env:$($entry.Key)" -Value ([string]$entry.Value)
     }
+    Set-Item -Path "Env:AI_PROCESS_ENV_UPDATED_AT" -Value ([DateTimeOffset]::UtcNow.ToString("o"))
 
     $awsProfileValue = if (
         $resolved.EnvironmentVariables.Contains("AWS_PROFILE") -and
