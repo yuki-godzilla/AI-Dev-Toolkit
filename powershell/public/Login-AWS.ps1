@@ -83,12 +83,28 @@ function Login-AWS {
         }
     }
 
-    $identity = Invoke-AwsCli -Arguments @("sts", "get-caller-identity", "--profile", $profileInfo.Profile)
+    $current = Set-SessionEnvironment -Profile $profileInfo.Name
+    $awsEnvironment = @{}
+    foreach ($property in $current.EnvironmentVariables.PSObject.Properties) {
+        $awsEnvironment[$property.Name] = [string]$property.Value
+    }
+
+    $identity = Invoke-AwsCli -Arguments @("sts", "get-caller-identity", "--profile", $profileInfo.Profile) -EnvironmentVariables $awsEnvironment
+    $userEnvironment = @{}
+    foreach ($property in $current.EnvironmentVariables.PSObject.Properties) {
+        $userEnvironment[$property.Name] = [string]$property.Value
+    }
+    Set-UserEnvironment -Values $userEnvironment
+    $null = Update-VSCodeSettings -Profile $profileInfo.Name
+
     return [PSCustomObject]@{
         ProfileAlias = $profileInfo.Name
         SourceProfile = $profileInfo.Profile
         AWSProfile = $profileInfo.Profile
         AuthMode = $profileInfo.AuthMode
         Identity = $identity
+        CurrentProcessUpdated = $true
+        UserEnvironmentUpdated = $true
+        VSCodeSettingsUpdated = $true
     }
 }

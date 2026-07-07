@@ -53,6 +53,20 @@ claude
 
 `Update-VSCodeSettings` を実行し、VS Code User Settings に Claude Code 用のキーが入っているか確認してください。
 
+`prod2-BA` から `Home-ADP-API` / `Home-ADP-IAM` のように認証方式ごと切り替えた直後は、すでに開いている VS Code window が前の Claude Code 状態を引きずることがあります。
+
+確認ポイント:
+
+- `Start-VSCode -Profile Home-ADP-API` または `Start-VSCode -Profile Home-ADP-IAM` で新しい window を開く
+- それでも切り替わらない場合は VS Code で `Developer: Reload Window` を実行する
+- `settings.json` の `claudeCode.environmentVariables` に、切り替え先に応じて `AWS_BEARER_TOKEN_BEDROCK` または `AWS_PROFILE=home-adp-dev` が入っているか確認する
+
+`Get-Environment` が古い profile を返す場合は、次も確認してください。
+
+- `Get-Environment` の `EnvironmentSource` が `User` か `Process` か
+- `.bat` 実行後なら、`Get-Environment` はより新しい User Environment を見て自動で現在シェルへ寄せる
+- それでも古いままなら `Get-Environment -Source User` で persisted 状態を直接確認する
+
 ## AWS_PROFILE が空
 
 `Set-Environment` か `Use-AwsProfile` を再実行してください。

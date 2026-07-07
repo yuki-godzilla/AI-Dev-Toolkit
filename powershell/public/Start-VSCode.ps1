@@ -14,5 +14,6 @@ function Start-VSCode {
     }
 
     Write-ToolkitLog -Message "Starting VS Code with profile '$($current.AWSProfile)'"
-    & code .
+    # Open a fresh window so Claude Code re-reads the updated settings for the selected profile.
+    & code --new-window .
 }

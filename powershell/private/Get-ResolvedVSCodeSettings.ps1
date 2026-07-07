@@ -8,6 +8,12 @@ function Get-ResolvedVSCodeSettings {
 
     $resolved = Get-ResolvedEnvironment -Provider $Provider -Profile $Profile -Model $Model
     $template = Read-JsonConfig -RelativePath "vscode-settings.json"
+    $claudeCodeModel = if ($resolved.ProfileInfo.AuthMode -eq "bedrock-api-key") {
+        $resolved.ModelInfo.Model
+    }
+    else {
+        $resolved.ModelInfo.VSCodeModel
+    }
 
     $environmentVariables = @()
     foreach ($entry in $template["claudeCode.environmentVariables"]) {
@@ -15,7 +21,7 @@ function Get-ResolvedVSCodeSettings {
         $value = $value.Replace('${profile}', [string]$resolved.ProfileInfo.Profile)
         $value = $value.Replace('${awsProfile}', [string]$resolved.EnvironmentVariables.AWS_PROFILE)
         $value = $value.Replace('${region}', [string]$resolved.ProfileInfo.Region)
-        $value = $value.Replace('${claudeCodeModel}', [string]$resolved.ModelInfo.VSCodeModel)
+        $value = $value.Replace('${claudeCodeModel}', [string]$claudeCodeModel)
         $value = $value.Replace('${awsConfigFile}', [string]($resolved.EnvironmentVariables["AWS_CONFIG_FILE"]))
         $value = $value.Replace('${awsSharedCredentialsFile}', [string]($resolved.EnvironmentVariables["AWS_SHARED_CREDENTIALS_FILE"]))
         $value = $value.Replace('${awsBearerTokenBedrock}', [string]($resolved.EnvironmentVariables["AWS_BEARER_TOKEN_BEDROCK"]))
