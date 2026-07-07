@@ -101,7 +101,8 @@
 
 - `Login-AWS` で事前に認証状態を確認する
 - `Start-Claude` と `Start-VSCode` は Bedrock 用環境変数を自動反映する
-- `Home-ADP` のような API キー環境では、`.state/` 配下の CSV から `AWS_BEARER_TOKEN_BEDROCK` を読み込む
+- `Home-ADP-API` のような API キー環境では、`.state/` 配下の CSV から `AWS_BEARER_TOKEN_BEDROCK` を読み込む
+- `Home-ADP-IAM` のような IAM アクセスキー環境では、`authMode: "direct"` として通常の `AWS_PROFILE` をそのまま使う
 
 ### OpenAI
 

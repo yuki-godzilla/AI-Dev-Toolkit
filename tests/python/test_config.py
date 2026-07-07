@@ -18,11 +18,13 @@ def test_defaults_exist():
 
 def test_profile_aliases_exist():
     profiles = load_json("config/profiles/aws.json")
-    for alias in ("prod2-BA", "man17", "Home-ADP"):
+    for alias in ("prod2-BA", "man17", "Home-ADP-API", "Home-ADP-IAM"):
         assert alias in profiles
         assert profiles[alias]["region"] == "ap-northeast-1"
-    assert profiles["Home-ADP"]["authMode"] == "bedrock-api-key"
-    assert profiles["Home-ADP"]["apiKeyCsvPath"].endswith("bedrock-long-term-api-key.csv")
+    assert profiles["Home-ADP-API"]["authMode"] == "bedrock-api-key"
+    assert profiles["Home-ADP-API"]["apiKeyCsvPath"].endswith("bedrock-long-term-api-key.csv")
+    assert profiles["Home-ADP-IAM"]["authMode"] == "direct"
+    assert profiles["Home-ADP-IAM"]["profile"] == "home-adp-dev"
 
 
 def test_default_model_alias_resolves():

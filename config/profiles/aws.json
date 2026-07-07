@@ -9,10 +9,15 @@
     "region": "ap-northeast-1",
     "authMode": "managed-session"
   },
-  "Home-ADP": {
-    "profile": "Home-ADP",
+  "Home-ADP-API": {
+    "profile": "Home-ADP-API",
     "region": "ap-northeast-1",
     "authMode": "bedrock-api-key",
-    "apiKeyCsvPath": ".state\\bedrock\\Home-ADP\\bedrock-long-term-api-key.csv"
+    "apiKeyCsvPath": ".state\\bedrock\\Home-ADP-API\\bedrock-long-term-api-key.csv"
+  },
+  "Home-ADP-IAM": {
+    "profile": "home-adp-dev",
+    "region": "ap-northeast-1",
+    "authMode": "direct"
   }
 }
