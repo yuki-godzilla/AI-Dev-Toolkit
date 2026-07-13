@@ -23,6 +23,11 @@ function Login-AWS {
         foreach ($property in $current.EnvironmentVariables.PSObject.Properties) {
             $userEnvironment[$property.Name] = [string]$property.Value
         }
+        foreach ($optionalKey in @("AWS_PROFILE", "AWS_DEFAULT_PROFILE", "AWS_CONFIG_FILE", "AWS_SHARED_CREDENTIALS_FILE", "AWS_BEARER_TOKEN_BEDROCK")) {
+            if (-not $userEnvironment.ContainsKey($optionalKey)) {
+                $userEnvironment[$optionalKey] = $null
+            }
+        }
         Set-UserEnvironment -Values $userEnvironment
         $null = Update-VSCodeSettings -Profile $profileInfo.Name
 
@@ -64,6 +69,11 @@ function Login-AWS {
         foreach ($property in $current.EnvironmentVariables.PSObject.Properties) {
             $userEnvironment[$property.Name] = [string]$property.Value
         }
+        foreach ($optionalKey in @("AWS_PROFILE", "AWS_DEFAULT_PROFILE", "AWS_CONFIG_FILE", "AWS_SHARED_CREDENTIALS_FILE", "AWS_BEARER_TOKEN_BEDROCK")) {
+            if (-not $userEnvironment.ContainsKey($optionalKey)) {
+                $userEnvironment[$optionalKey] = $null
+            }
+        }
         Set-UserEnvironment -Values $userEnvironment
         $null = Update-VSCodeSettings -Profile $profileInfo.Name
 
@@ -93,6 +103,11 @@ function Login-AWS {
     $userEnvironment = @{}
     foreach ($property in $current.EnvironmentVariables.PSObject.Properties) {
         $userEnvironment[$property.Name] = [string]$property.Value
+    }
+    foreach ($optionalKey in @("AWS_PROFILE", "AWS_DEFAULT_PROFILE", "AWS_CONFIG_FILE", "AWS_SHARED_CREDENTIALS_FILE", "AWS_BEARER_TOKEN_BEDROCK")) {
+        if (-not $userEnvironment.ContainsKey($optionalKey)) {
+            $userEnvironment[$optionalKey] = $null
+        }
     }
     Set-UserEnvironment -Values $userEnvironment
     $null = Update-VSCodeSettings -Profile $profileInfo.Name

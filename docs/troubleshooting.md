@@ -53,11 +53,11 @@ claude
 
 `Update-VSCodeSettings` を実行し、VS Code User Settings に Claude Code 用のキーが入っているか確認してください。
 
-`prod2-BA` から `Home-ADP-API` / `Home-ADP-IAM` のように認証方式ごと切り替えた直後は、すでに開いている VS Code window が前の Claude Code 状態を引きずることがあります。
+`prod2-BA` から `Home-ADP-API` / `Home-ADP-IAM` のように認証方式ごと切り替えた直後は、すでに開いている VS Code window が前の Claude Code 状態を引きずることがあります。`code --new-window` は既存の `Code.exe` へ接続するだけで、親プロセスの環境変数を引き継がない場合があります。
 
 確認ポイント:
 
-- `Start-VSCode -Profile Home-ADP-API` または `Start-VSCode -Profile Home-ADP-IAM` で新しい window を開く
+- 既存の VS Code が起動中なら、`Start-VSCode -Restart -Profile Home-ADP-API` または `Start-VSCode -Restart -Profile Home-ADP-IAM` を使う
 - それでも切り替わらない場合は VS Code で `Developer: Reload Window` を実行する
 - `settings.json` の `claudeCode.environmentVariables` に、切り替え先に応じて `AWS_BEARER_TOKEN_BEDROCK` または `AWS_PROFILE=home-adp-dev` が入っているか確認する
 

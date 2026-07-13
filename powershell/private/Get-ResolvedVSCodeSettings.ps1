@@ -8,7 +8,7 @@ function Get-ResolvedVSCodeSettings {
 
     $resolved = Get-ResolvedEnvironment -Provider $Provider -Profile $Profile -Model $Model
     $template = Read-JsonConfig -RelativePath "vscode-settings.json"
-    $claudeCodeModel = if ($resolved.ProfileInfo.AuthMode -eq "bedrock-api-key") {
+    $claudeCodeModel = if ($resolved.ProfileInfo.AuthMode -in @("bedrock-api-key", "direct")) {
         $resolved.ModelInfo.Model
     }
     else {
